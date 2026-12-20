@@ -1,0 +1,3673 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malaysia Relief Mind Association (MaRMA)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Lora', 'serif'],
+          },
+          colors: {
+            marma: {
+              green: '#1b5e42',
+              greenDark: '#134430',
+              lime: '#d8e267',
+              terracotta: '#c86d51',
+              cream: '#faf7f2',
+              sand: '#f2ede4',
+              mint: '#eef4f0',
+              border: '#e4dfd5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #232d27;
+      background-color: #faf7f2;
+    }
+    .hero-shadow {
+      text-shadow: 0 2px 14px rgba(14, 38, 26, 0.48), 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    .dashboard-mint-bg {
+      background: linear-gradient(165deg, #edf3ee 0%, #faf7f2 55%, #ffffff 100%);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- Reusable Official MaRMA Heart-Tree SVG Symbol Definition -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+      <path id="marma-heart-shape" d="M 0,-5.5 C -2.8,-9.8 -9.5,-8.6 -9.5,-2.8 C -9.5,2.4 -2.2,6.5 0,9.5 C 2.2,6.5 9.5,2.4 9.5,-2.8 C 9.5,-8.6 2.8,-9.8 0,-5.5 Z" />
+    </defs>
+    <symbol id="marma-emblem" viewBox="0 0 140 135">
+      <!-- Subtle Curved Ground Line -->
+      <path d="M 42 127 Q 70 123.5 98 127 Q 70 128.5 42 127 Z" fill="#3a4a4e" />
+      <!-- Human Tree-Trunk Figure with Graceful Y-Shaped Raised Arms -->
+      <path d="M 66.5 126 L 66.5 107 C 66.5 96 58 84 47 71 C 55 77 63 83 70 86.5 C 77 83 85 77 93 71 C 82 84 73.5 96 73.5 107 L 73.5 126 Z" fill="#3a4a4e" />
+      <!-- Circular Head Nestled Between Raised Arms -->
+      <circle cx="70" cy="70.5" r="8.2" fill="#3a4a4e" />
+
+      <!-- INNER ARC OF 3 LARGER HEARTS -->
+      <use href="#marma-heart-shape" transform="translate(70, 44) scale(1.25)" fill="#e32219" />
+      <use href="#marma-heart-shape" transform="translate(49.5, 55.5) rotate(-32) scale(1.2)" fill="#f6a81c" />
+      <use href="#marma-heart-shape" transform="translate(90.5, 55.5) rotate(32) scale(1.2)" fill="#a92323" />
+
+      <!-- OUTER ARC OF 10 HEARTS -->
+      <use href="#marma-heart-shape" transform="translate(36.5, 81) rotate(-65) scale(0.96)" fill="#f6a81c" />
+      <use href="#marma-heart-shape" transform="translate(26.5, 62) rotate(-80) scale(0.9)" fill="#e32219" />
+      <use href="#marma-heart-shape" transform="translate(29.5, 42.5) rotate(-52) scale(0.95)" fill="#6a8e72" />
+      <use href="#marma-heart-shape" transform="translate(42.5, 26.5) rotate(-32) scale(0.95)" fill="#a92323" />
+      <use href="#marma-heart-shape" transform="translate(60, 18.5) rotate(-12) scale(0.95)" fill="#6a8e72" />
+      <use href="#marma-heart-shape" transform="translate(80, 18.5) rotate(12) scale(0.95)" fill="#f6a81c" />
+      <use href="#marma-heart-shape" transform="translate(97.5, 26.5) rotate(32) scale(0.95)" fill="#6a8e72" />
+      <use href="#marma-heart-shape" transform="translate(110.5, 42.5) rotate(52) scale(0.92)" fill="#e32219" />
+      <use href="#marma-heart-shape" transform="translate(113.5, 62) rotate(80) scale(0.9)" fill="#f6a81c" />
+      <use href="#marma-heart-shape" transform="translate(103.5, 81) rotate(65) scale(0.96)" fill="#6a8e72" />
+    </symbol>
+  </svg>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: 1ST VERSION LANDING PAGE (RE-THEMED IN FOREST GREEN #186342)  -->
+  <!-- ===================================================================== -->
+  <div id="view-landing" class="view-section bg-white min-h-screen flex flex-col">
+    <!-- Top Forest Green Utility Bar -->
+    <header class="w-full">
+      <div class="bg-[#186342] border-b border-[#104930]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="text-[11px] sm:text-xs leading-[1.4] text-white/95">
+            <p class="font-medium text-white">Contact us</p>
+            <p>Phone number:</p>
+            <p><a href="tel:+60123456789" class="hover:underline">+6012-3456789</a> / <a href="tel:+60123456789" class="hover:underline">+6012-3456789</a></p>
+            <p>Email : <a href="mailto:MaRMAorg@gmail.com" class="hover:underline">MaRMAorg@gmail.com</a></p>
+          </div>
+          <div class="flex items-center gap-3 self-start sm:self-center">
+            <button
+              id="utilityLoginBtn"
+              type="button"
+              onclick="handleTopAuthButton()"
+              class="min-w-[130px] sm:min-w-[155px] px-6 py-2 rounded-full border-[1.5px] border-white bg-transparent hover:bg-white/15 text-white text-sm font-medium tracking-wide transition-all cursor-pointer"
+            >
+              Login
+            </button>
+            <button
+              type="button"
+              onclick="openDonationView('landing')"
+              class="min-w-[130px] sm:min-w-[155px] px-6 py-2 rounded-full border-[1.5px] border-[#c8e450] bg-[#c8e450] hover:bg-[#d5ed6b] text-[#186342] text-sm font-bold tracking-wide transition-all cursor-pointer"
+            >
+              Donate
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Brand Header -->
+      <div class="bg-white border-b border-[#d9e6df]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between">
+          <div onclick="navigateTo('landing')" class="flex items-center gap-4 cursor-pointer group">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 transition-transform group-hover:scale-105">
+              <svg class="w-full h-full" aria-label="MaRMA Official Heart Tree Emblem">
+                <use href="#marma-emblem" />
+              </svg>
+            </div>
+            <div class="text-center">
+              <h1 class="text-base sm:text-[19px] font-medium text-[#3a4a4e] leading-snug">Malaysia Relief Mind Association</h1>
+              <p class="text-sm sm:text-[18px] font-semibold text-[#186342] tracking-tight">MaRMA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authenticated Role Bar (Appears ONLY after logging in with valid email) -->
+      <div id="landingAuthBar" class="hidden bg-[#104930] text-white border-b border-[#0c3723]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-2.5">
+            <span id="landingAuthRoleBadge" class="px-3 py-0.5 rounded-full bg-[#c8e450] text-[#186342] font-extrabold uppercase tracking-wide">
+              Member Portal
+            </span>
+            <span id="landingAuthGreeting" class="text-white/95 font-medium">Signed in</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button
+              id="landingGoPortalBtn"
+              type="button"
+              onclick="openRoleDashboard()"
+              class="px-4 py-1.5 rounded-full bg-[#c8e450] hover:bg-[#d5ed6b] text-[#186342] font-bold transition-colors cursor-pointer"
+            >
+              Open My Portal &rarr;
+            </button>
+            <button
+              type="button"
+              onclick="logoutUser()"
+              class="px-3.5 py-1.5 rounded-full border border-white/40 hover:bg-white/10 text-white font-medium transition-colors cursor-pointer"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Width Warm Hands Hero Banner with Forest Green Overlay -->
+    <section class="relative w-full overflow-hidden bg-[#134430]">
+      <img
+        src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1600&q=80"
+        onerror="this.onerror=null;this.src='https://placehold.co/1600x600/1b5e42/ffffff?text=MaRMA+Wellness+%26+Recovery+Community';"
+        alt="Supporting hands holding each other warmly"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(105deg, rgba(19, 68, 48, 0.76) 0%, rgba(27, 94, 66, 0.46) 100%);"></div>
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 lg:py-24 flex flex-col justify-center min-h-[340px] sm:min-h-[420px]">
+        <div class="max-w-4xl space-y-6 sm:space-y-9">
+          <h2 class="text-white font-bold uppercase tracking-[0.03em] text-lg sm:text-2xl md:text-[28px] lg:text-[31px] leading-snug hero-shadow">
+            WELLNESS &amp; RECOVERY COMMUNITY
+          </h2>
+          <p class="text-white font-bold uppercase tracking-[0.03em] text-lg sm:text-2xl md:text-[28px] lg:text-[31px] leading-snug hero-shadow">
+            NURTURING HOPE, STRENGTHENING RESILIENCE
+          </p>
+          <p class="text-white font-bold uppercase tracking-[0.03em] text-lg sm:text-2xl md:text-[28px] lg:text-[31px] leading-snug hero-shadow">
+            TOWARDS HOLISTIC MENTAL WELLBEING
+          </p>
+          <div class="pt-1">
+            <a
+              href="#landing-about"
+              class="inline-flex items-center justify-center min-w-[175px] px-8 py-2.5 rounded-full border-[1.5px] border-white bg-white/10 hover:bg-white hover:text-[#1b5e42] text-white text-sm sm:text-base font-medium transition-all"
+            >
+              Learn More
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warm Oat-Cream Tagline Strip -->
+    <div class="w-full bg-[#f2ede4] border-b border-[#e4dfd5] py-5 px-4 text-center">
+      <p class="font-serif italic text-[#1b5e42] text-base sm:text-[19px]">“It is never too late to get help — and you never have to walk alone.”</p>
+    </div>
+
+    <!-- About MaRMA (Warm Human Editorial Layout) -->
+    <section id="landing-about" class="py-14 sm:py-20 bg-[#faf7f2] border-b border-[#e4dfd5]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
+          <div class="lg:col-span-7 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#c86d51]">Who We Are</p>
+            <h3 class="font-serif text-2xl sm:text-3xl lg:text-[34px] font-semibold text-[#182c22] leading-snug">
+              A quiet, stigma-free space built by neighbours, caregivers, and volunteers.
+            </h3>
+            <p class="text-sm sm:text-[15px] text-[#45574d] leading-relaxed">
+              Founded in Selangor and active across Melaka and Peninsular Malaysia, MaRMA started with a simple belief: recovery happens best when people feel heard without judgement. Whether you are navigating anxiety, burnout, or caring for a loved one, our doors and weekend circles are open.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-6 text-xs text-[#3b4d43]">
+              <div>
+                <p class="font-serif text-xl font-bold text-[#1b5e42]">Shah Alam &amp; Merlimau</p>
+                <p class="text-[#5c6e64]">Active Community Hubs</p>
+              </div>
+              <div class="border-l border-[#dcd6ca] pl-6">
+                <p class="font-serif text-xl font-bold text-[#1b5e42]">RM 0 – RM 10</p>
+                <p class="text-[#5c6e64]">Subsidized Workshop Fees</p>
+              </div>
+              <div class="border-l border-[#dcd6ca] pl-6">
+                <p class="font-serif text-xl font-bold text-[#1b5e42]">100% Volunteer-Led</p>
+                <p class="text-[#5c6e64]">Peer &amp; Family Support</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-[#e4dfd5] shadow-xs relative">
+              <span class="inline-block text-[#c86d51] font-serif text-3xl leading-none mb-2">&ldquo;</span>
+              <p class="font-serif italic text-sm sm:text-[15px] text-[#26382f] leading-relaxed">
+                When my brother was first diagnosed, our whole family felt lost. Sitting down over teh tarik at MaRMA’s Saturday circle was the first time we realized we weren’t alone.
+              </p>
+              <div class="mt-5 pt-4 border-t border-[#efeae1] flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-[#f5e7e1] text-[#a8543a] font-bold text-xs flex items-center justify-center">NA</div>
+                <div>
+                  <p class="text-xs font-bold text-[#182c22]">Nurul Aina</p>
+                  <p class="text-[11px] text-[#63756b]">Family Caregiver • Shah Alam Chapter</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-[#e4dfd5] hover:border-[#c86d51]/40 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-[#eef4f0] text-[#1b5e42] flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h4 class="font-bold text-base text-[#182c22]">Peer Support Circles</h4>
+            <p class="text-xs sm:text-[13px] text-[#52635a] mt-2 leading-relaxed">
+              Small, confidential weekend gatherings in Shah Alam, Melaka, and online where members share openly at their own pace.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-[#e4dfd5] hover:border-[#c86d51]/40 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-[#f7ebe6] text-[#c86d51] flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h4 class="font-bold text-base text-[#182c22]">Practical Recovery Workshops</h4>
+            <p class="text-xs sm:text-[13px] text-[#52635a] mt-2 leading-relaxed">
+              Hands-on art therapy, stress grounding, and everyday coping sessions kept affordable through community donations.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-[#e4dfd5] hover:border-[#c86d51]/40 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-[#eef4f0] text-[#1b5e42] flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <h4 class="font-bold text-base text-[#182c22]">Caregiver &amp; Family Guidance</h4>
+            <p class="text-xs sm:text-[13px] text-[#52635a] mt-2 leading-relaxed">
+              Equipping parents, spouses, and guardians with compassionate communication tools to support recovery at home.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Community Programs -->
+    <section id="landing-programs" class="py-14 sm:py-16 bg-white border-b border-[#e4dfd5]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#c86d51]">Upcoming Gatherings</p>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#182c22] mt-1">Community Programs &amp; Sessions</h3>
+            <p class="text-xs sm:text-sm text-[#52635a] mt-1">Sign in to your Member account to reserve a seat or join online.</p>
+          </div>
+          <button
+            type="button"
+            onclick="handleJoinProgramFromLanding()"
+            class="px-5 py-2.5 rounded-full bg-[#1b5e42] hover:bg-[#134430] text-white text-xs font-semibold self-start sm:self-auto transition-colors cursor-pointer"
+          >
+            Register for a Session &rarr;
+          </button>
+        </div>
+        <div id="landingProgramsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 1-Minute Grounding Breath Widget -->
+    <section class="py-14 bg-[#faf7f2] border-b border-[#e4dfd5]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-6 sm:p-9 border border-[#e4dfd5] flex flex-col md:flex-row items-center justify-between gap-8">
+          <div class="text-center md:text-left">
+            <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#c86d51]">Take a Quiet Moment</span>
+            <h4 class="font-serif text-xl sm:text-2xl font-semibold text-[#182c22] mt-1.5">1-Minute Grounding Breath</h4>
+            <p class="text-xs sm:text-sm text-[#52635a] mt-2 max-w-md leading-relaxed">
+              If your day feels heavy, pause here for 60 seconds. Breathe in slowly for 4 seconds, hold gently for 4 seconds, and exhale for 4 seconds.
+            </p>
+            <div class="mt-5 flex flex-wrap justify-center md:justify-start gap-2.5">
+              <button
+                id="breathToggleBtn"
+                type="button"
+                onclick="toggleBreathingExercise()"
+                class="px-5 py-2.5 rounded-full bg-[#1b5e42] hover:bg-[#134430] text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Start 60s Breathing
+              </button>
+              <button
+                type="button"
+                onclick="resetBreathingExercise()"
+                class="px-4 py-2.5 rounded-full border border-[#d4dad2] text-[#35473e] hover:bg-[#f2ede4] text-xs font-medium transition-colors cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center justify-center">
+            <div class="p-3.5 rounded-full bg-[#f2ede4]">
+              <div
+                id="breathCircle"
+                class="w-36 h-36 rounded-full bg-[#1b5e42] text-white flex flex-col items-center justify-center text-center p-4 shadow-sm transition-transform duration-1000 ease-in-out"
+              >
+                <span id="breathPhaseText" class="text-sm font-semibold text-[#d8e267]">Ready</span>
+                <span id="breathTimerText" class="text-2xl font-bold mt-0.5">4s</span>
+                <span id="breathCycleText" class="text-[11px] text-white/80 mt-0.5">Cycle 1 of 5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Clean 24/7 Malaysian Crisis Helplines Section -->
+    <section id="landing-helplines" class="py-12 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-[#f5efe8] rounded-3xl p-6 sm:p-8 border border-[#e4dfd5] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.12em] text-[#b8563b]">Free &amp; Confidential Helplines</span>
+            <h4 class="font-serif text-xl sm:text-2xl font-semibold text-[#182c22] mt-1">Need Someone to Talk to Right Now?</h4>
+            <p class="text-xs sm:text-sm text-[#52635a] mt-1">Trained listeners across Malaysia are available 24 hours a day—no judgement, no cost.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <a href="tel:15555" class="p-4 rounded-2xl bg-white border border-[#e4dfd5] hover:border-[#1b5e42] transition-colors block">
+              <p class="font-bold text-[#1b5e42]">Talian HEAL (KKM)</p>
+              <p class="text-gray-700 mt-1">Dial <strong class="text-gray-900">15555</strong></p>
+            </a>
+            <a href="tel:0376272929" class="p-4 rounded-2xl bg-white border border-[#e4dfd5] hover:border-[#1b5e42] transition-colors block">
+              <p class="font-bold text-[#1b5e42]">Befrienders KL (24/7)</p>
+              <p class="text-gray-700 mt-1">Call <strong class="text-gray-900">03-7627 2929</strong></p>
+            </a>
+            <a href="tel:1800180066" class="p-4 rounded-2xl bg-white border border-[#e4dfd5] hover:border-[#1b5e42] transition-colors block">
+              <p class="font-bold text-[#1b5e42]">MIASA Crisis Line</p>
+              <p class="text-gray-700 mt-1">Call <strong class="text-gray-900">1-800-18-0066</strong></p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Forest Green Footer -->
+    <footer class="bg-[#186342] text-white py-10 px-4 sm:px-6 lg:px-8 mt-auto">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-xs sm:text-sm items-start">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div class="bg-white rounded-2xl p-2.5 shadow-xs flex flex-col items-center text-center flex-shrink-0">
+            <svg class="w-14 h-14" aria-label="MaRMA Official Emblem">
+              <use href="#marma-emblem" />
+            </svg>
+            <span class="text-sm font-semibold text-[#3a4a4e] tracking-tight leading-none mt-0.5">MaRMA</span>
+            <span class="font-serif text-[8.5px] text-[#3a4a4e] leading-tight mt-0.5 max-w-[92px]">Malaysia Relief Mind Association</span>
+          </div>
+          <div>
+            <p class="text-base font-bold text-white leading-snug">Malaysia Relief Mind Association (MaRMA)</p>
+            <p class="text-white/80 mt-1.5 text-xs leading-relaxed">Nurturing Hope, Strengthening Resilience Towards Holistic Mental Wellbeing.</p>
+          </div>
+        </div>
+        <div class="space-y-1.5 text-xs text-white/90">
+          <p><strong class="text-[#c8e450]">Location:</strong> Shah Alam, Selangor, Malaysia</p>
+          <p><strong class="text-[#c8e450]">Phone:</strong> +6012-3456789</p>
+          <p><strong class="text-[#c8e450]">Email:</strong> MaRMAorg@gmail.com</p>
+        </div>
+        <div class="flex flex-col space-y-1.5 text-xs text-white/90">
+          <a href="#landing-about" class="hover:text-[#c8e450]">&bull; About MaRMA</a>
+          <a href="#landing-programs" class="hover:text-[#c8e450]">&bull; Community Programs</a>
+          <a href="#landing-helplines" class="hover:text-[#c8e450]">&bull; 24/7 Malaysian Helplines</a>
+          <button type="button" onclick="openDonationView('landing')" class="text-left hover:text-[#c8e450] cursor-pointer">&bull; Make a Donation</button>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto mt-8 pt-5 border-t border-white/20 text-center text-[11px] text-white/80">
+        &copy; 2026 Pertubuhan Ketenangan Minda Malaysia (Malaysia Relief Mind Association). All rights reserved.
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: LOGIN TO MaRMA (Strict Email/Password Role Unlocking)         -->
+  <!-- ===================================================================== -->
+  <div id="view-login" class="view-section hidden min-h-screen bg-white flex flex-col justify-between">
+    <div class="p-4 sm:p-6 flex items-center justify-between border-b border-[#d9e6df] bg-[#f4f8f5]">
+      <button type="button" onclick="navigateTo('landing')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#186342] text-xs font-semibold text-[#186342] hover:bg-[#186342] hover:text-white transition-colors cursor-pointer">
+        &larr; Back to MaRMA Home
+      </button>
+      <span class="text-xs font-semibold text-[#186342]">MaRMA Member &amp; Staff Sign In</span>
+    </div>
+
+    <div class="max-w-md w-full mx-auto px-5 py-8 my-auto">
+      <div class="flex flex-col items-center text-center mb-5">
+        <svg class="w-20 h-20" aria-label="MaRMA Official Emblem">
+          <use href="#marma-emblem" />
+        </svg>
+        <p class="text-2xl font-medium text-[#3a4a4e] tracking-tight leading-none mt-1">MaRMA</p>
+        <p class="font-serif text-xs text-[#3a4a4e] mt-1">Malaysia Relief Mind Association</p>
+      </div>
+
+      <div class="text-center mb-7">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#186342] tracking-tight">Login to MaRMA</h2>
+        <p class="text-sm text-gray-600 mt-1.5">Sign in to continue</p>
+      </div>
+
+      <div id="loginLockBanner" class="hidden mb-5 p-4 rounded-xl bg-red-50 border border-red-300 text-red-800 text-xs space-y-1">
+        <p class="font-bold uppercase">Account Temporarily Locked</p>
+        <p id="loginLockText">Too many failed login attempts (4/4). Locked for 10 minutes.</p>
+        <button type="button" onclick="openForgotPasswordModal()" class="underline font-semibold text-red-900 cursor-pointer">
+          Reset &amp; Unlock via Forgot Password &rarr;
+        </button>
+      </div>
+
+      <form id="srsLoginForm" onsubmit="handleSrsLogin(event)" novalidate class="space-y-5">
+        <div>
+          <label for="srsLoginEmail" class="block text-xs font-semibold uppercase tracking-wider text-[#186342] mb-1.5">
+            <span id="loginEmailAsterisk" class="hidden text-red-600 font-bold mr-0.5">*</span>EMAIL
+          </label>
+          <input
+            type="email"
+            id="srsLoginEmail"
+            placeholder="example@gmail.com"
+            class="w-full px-4 py-3.5 rounded-xl border border-gray-400 text-sm text-gray-900 focus:outline-none focus:border-[#186342]"
+          />
+          <p id="loginEmailFormatErr" class="hidden text-[11px] text-red-600 mt-1"></p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="srsLoginPassword" class="block text-xs font-semibold uppercase tracking-wider text-[#186342]">
+              <span id="loginPassAsterisk" class="hidden text-red-600 font-bold mr-0.5">*</span>PASSWORD
+            </label>
+            <button type="button" onclick="openForgotPasswordModal()" class="text-xs text-[#186342] hover:underline font-medium cursor-pointer">
+              Forgot Password?
+            </button>
+          </div>
+          <div class="relative">
+            <input
+              type="password"
+              id="srsLoginPassword"
+              placeholder="******"
+              class="w-full px-4 py-3.5 pr-12 rounded-xl border border-gray-400 text-sm text-gray-900 focus:outline-none focus:border-[#186342]"
+            />
+            <button
+              type="button"
+              onclick="togglePasswordVisibility('srsLoginPassword', this)"
+              aria-label="Toggle password visibility"
+              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-500 hover:text-[#186342] cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+          <p id="loginPassFormatErr" class="hidden text-[11px] text-red-600 mt-1"></p>
+        </div>
+
+        <div class="pt-2 flex justify-center">
+          <button
+            type="submit"
+            class="w-56 py-3.5 rounded-full bg-[#186342] hover:bg-[#104930] text-white text-sm font-bold tracking-wide transition-colors cursor-pointer"
+          >
+            login
+          </button>
+        </div>
+
+        <p id="loginInvalidMessage" class="hidden text-center text-xs font-semibold uppercase tracking-wider text-[#c94a4a] pt-1">
+          INVALID PLEASE RE-ENTER CORRECT INFORMATION
+        </p>
+      </form>
+
+      <p class="text-center text-xs sm:text-sm text-gray-700 mt-6">
+        Didn't have an account?
+        <button type="button" onclick="navigateTo('register')" class="font-bold text-[#186342] underline hover:text-[#104930] cursor-pointer">
+          SIGN UP
+        </button>
+      </p>
+    </div>
+
+    <div class="py-4 text-center text-[11px] text-white bg-[#186342]">
+      MaRMA Malaysia Relief Mind Association
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: CREATE NEW ACCOUNT (Patient Self-Registration)                -->
+  <!-- ===================================================================== -->
+  <div id="view-register" class="view-section hidden min-h-screen bg-white flex flex-col justify-between">
+    <div class="p-4 sm:p-6 flex items-center justify-between border-b border-[#d9e6df] bg-[#f4f8f5]">
+      <button type="button" onclick="navigateTo('landing')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#186342] text-xs font-semibold text-[#186342] hover:bg-[#186342] hover:text-white transition-colors cursor-pointer">
+        &larr; Back to MaRMA Home
+      </button>
+      <span class="text-xs font-semibold text-[#186342]">Participant Registration</span>
+    </div>
+
+    <div class="max-w-md w-full mx-auto px-5 py-7 my-auto">
+      <div class="flex flex-col items-center text-center mb-4">
+        <svg class="w-20 h-20" aria-label="MaRMA Official Emblem">
+          <use href="#marma-emblem" />
+        </svg>
+        <p class="text-2xl font-medium text-[#3a4a4e] tracking-tight leading-none mt-1">MaRMA</p>
+        <p class="font-serif text-xs text-[#3a4a4e] mt-1">Malaysia Relief Mind Association</p>
+      </div>
+
+      <div class="text-center mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#186342] tracking-tight">Create new Account</h2>
+        <p class="text-xs sm:text-sm text-gray-700 mt-1.5">
+          Already Registered?
+          <button type="button" onclick="navigateTo('login')" class="font-bold text-[#186342] underline hover:text-[#104930] cursor-pointer">Login</button>
+        </p>
+      </div>
+
+      <form id="srsRegisterForm" onsubmit="handleSrsRegister(event)" novalidate class="space-y-4">
+        <div>
+          <label for="srsRegName" class="block text-xs font-semibold uppercase tracking-wider text-[#186342] mb-1">
+            NAME
+          </label>
+          <input
+            type="text"
+            id="srsRegName"
+            placeholder="John Doe"
+            class="w-full px-4 py-3 rounded-xl border border-gray-400 text-sm text-gray-900 focus:outline-none focus:border-[#186342]"
+          />
+        </div>
+
+        <div>
+          <label for="srsRegEmail" class="block text-xs font-semibold uppercase tracking-wider text-[#186342] mb-1">
+            <span id="regEmailAsterisk" class="hidden text-red-600 font-bold mr-0.5">*</span>EMAIL
+          </label>
+          <input
+            type="email"
+            id="srsRegEmail"
+            placeholder="example@gmail.com"
+            class="w-full px-4 py-3 rounded-xl border border-gray-400 text-sm text-gray-900 focus:outline-none focus:border-[#186342]"
+          />
+        </div>
+
+        <div>
+          <label for="srsRegPhone" class="block text-xs font-semibold uppercase tracking-wider text-[#186342] mb-1">
+            <span id="regPhoneAsterisk" class="hidden text-red-600 font-bold mr-0.5">*</span>PHONE NUMBER
+          </label>
+          <input
+            type="text"
+            id="srsRegPhone"
+            placeholder="012-3456789"
+            class="w-full px-4 py-3 rounded-xl border border-gray-400 text-sm text-gray-900 focus:outline-none focus:border-[#186342]"
+          />
+        </div>
+
+        <div>
+          <label for="srsRegIc" class="block text-xs font-semibold uppercase tracking-wider text-[#186342] mb-1">
+            <span id="regIcAsterisk" class="hidden text-red-600 font-bold mr-0.5">*</span>IC NUMBER
+          </label>
+          <input
+            type="text"
+            id="srsRegIc"
+            placeholder="0123456789"
+            class="w-full px-4 py-3 rounded-xl border border-gray-400 text-sm text-gray-900 focus:outline-none focus:border-[#186342]"
+          />
+        </div>
+
+        <div>
+          <label for="srsRegPassword" class="block text-xs font-semibold uppercase tracking-wider text-[#186342] mb-1">
+            PASSWORD
+          </label>
+          <div class="relative">
+            <input
+              type="password"
+              id="srsRegPassword"
+              placeholder="******"
+              class="w-full px-4 py-3 pr-12 rounded-xl border border-gray-400 text-sm text-gray-900 focus:outline-none focus:border-[#186342]"
+            />
+            <button
+              type="button"
+              onclick="togglePasswordVisibility('srsRegPassword', this)"
+              aria-label="Toggle password visibility"
+              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-500 hover:text-[#186342] cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+          <p class="text-[11px] text-gray-500 mt-1">Minimum 8 characters.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#186342] mb-1">
+            PROFILE PICTURE (OPTIONAL)
+          </label>
+          <div class="flex items-center gap-3">
+            <img
+              id="regAvatarPreview"
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/160x200/186342/ffffff?text=Member';"
+              alt="Profile Preview"
+              class="w-12 h-12 rounded-xl object-cover border border-gray-300 flex-shrink-0"
+            />
+            <label class="px-4 py-2.5 rounded-xl border border-[#186342] text-[#186342] hover:bg-[#186342] hover:text-white text-xs font-semibold transition-colors cursor-pointer">
+              Choose Profile Photo
+              <input type="file" id="srsRegAvatarInput" accept="image/*" onchange="handleRegistrationAvatarPreview(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-center">
+          <button
+            type="submit"
+            class="w-56 py-3.5 rounded-full bg-[#186342] hover:bg-[#104930] text-white text-sm font-bold tracking-wide transition-colors cursor-pointer"
+          >
+            sign up
+          </button>
+        </div>
+
+        <p id="regInvalidMessage" class="hidden text-center text-xs font-semibold uppercase tracking-wider text-[#c94a4a] pt-1">
+          INVALID PLEASE RE-ENTER CORRECT INFORMATION
+        </p>
+      </form>
+    </div>
+
+    <div class="py-4 text-center text-[11px] text-white bg-[#186342]">
+      MaRMA Malaysia Relief Mind Association
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: AUTHENTICATED APPLICATION SHELL (Sidebar + User/Staff Pages)  -->
+  <!-- ===================================================================== -->
+  <div id="view-portal" class="view-section hidden min-h-screen flex flex-col md:flex-row bg-[#f4f8f5]">
+    
+    <!-- LEFT SIDEBAR NAVIGATION (Forest Green #186342) -->
+    <aside
+      id="portalSidebar"
+      class="no-print bg-[#186342] text-white border-b md:border-b-0 md:border-r border-[#104930] w-full md:w-64 flex-shrink-0 transition-all duration-200 flex flex-col justify-between z-30"
+    >
+      <div>
+        <!-- Official MaRMA Brand Header in Authenticated Portal Sidebar -->
+        <div onclick="navigateTo('landing')" class="px-4 py-3.5 bg-white text-[#3a4a4e] flex items-center gap-3 border-b border-[#d9e6df] cursor-pointer">
+          <svg class="w-10 h-10 flex-shrink-0" aria-label="MaRMA Official Emblem">
+            <use href="#marma-emblem" />
+          </svg>
+          <div class="sidebar-label min-w-0">
+            <p class="text-base font-semibold text-[#3a4a4e] leading-none">MaRMA</p>
+            <p class="font-serif text-[10px] text-[#3a4a4e] leading-tight mt-0.5 truncate">Malaysia Relief Mind Association</p>
+          </div>
+        </div>
+
+        <!-- User Avatar & Name Header -->
+        <div class="p-4 sm:p-5 flex items-center justify-between md:justify-start gap-3 border-b border-white/15">
+          <div class="flex items-center gap-3 min-w-0">
+            <img
+              id="sidebarAvatar"
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=160&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/80x80/c8e450/186342?text=M';"
+              alt="User Avatar"
+              class="w-10 h-10 rounded-full object-cover border-2 border-[#c8e450] flex-shrink-0"
+            />
+            <div class="sidebar-label truncate">
+              <p id="sidebarUserName" class="text-sm font-bold text-white truncate">John Doe</p>
+              <p id="sidebarUserRole" class="text-[11px] text-[#c8e450] truncate">Participant</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleSidebarCollapse()"
+            class="md:hidden p-2 rounded-lg border border-white/30 text-white"
+            aria-label="Toggle Menu"
+          >
+            &#9776;
+          </button>
+        </div>
+
+        <!-- Primary Sidebar Items -->
+        <div class="p-3 space-y-1.5">
+          <button
+            type="button"
+            onclick="openRoleDashboard()"
+            class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-left text-sm font-semibold text-white hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5 text-[#c8e450] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span class="sidebar-label">Home</span>
+          </button>
+
+          <div id="sidebarRoleModules" class="space-y-1 pt-1"></div>
+
+          <button
+            type="button"
+            onclick="toggleSidebarCollapse()"
+            class="hidden md:flex w-full items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-left text-sm font-semibold text-white/80 hover:bg-white/10 transition-colors cursor-pointer mt-2"
+          >
+            <svg class="w-5 h-5 text-[#c8e450] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <span class="sidebar-label">Collapse Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Website & Logout Actions -->
+      <div class="p-3 border-t border-white/15 space-y-1">
+        <button
+          type="button"
+          onclick="navigateTo('landing')"
+          class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-white/90 hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-[#c8e450] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+          <span class="sidebar-label">Back to Website</span>
+        </button>
+        <button
+          type="button"
+          onclick="logoutUser()"
+          class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#c8e450] hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-[#c8e450] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span class="sidebar-label">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN PORTAL CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- ================================================================= -->
+      <!-- SUBPAGE A: STAFF PAGE (Unlocked only by Staff Email)              -->
+      <!-- ================================================================= -->
+      <div id="subpage-staff-dashboard" class="portal-subpage hidden flex-1 flex flex-col justify-between dashboard-mint-bg">
+        <div class="p-6 sm:p-10 max-w-7xl w-full mx-auto space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 id="staffWelcomeHeading" class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#186342] tracking-tight uppercase">
+              WELCOME BACK, JOHN DOE
+            </h2>
+            <span id="staffIdBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#186342] text-[#c8e450] text-xs font-bold self-start">
+              Staff Page • STF-101
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Left White Staff Profile Card -->
+            <div class="lg:col-span-4 bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-[#d9e6df] flex flex-col items-center justify-center">
+              <div class="flex flex-col items-center mb-5">
+                <img
+                  id="staffProfilePhoto"
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80"
+                  onerror="this.onerror=null;this.src='https://placehold.co/160x200/186342/ffffff?text=Staff';"
+                  alt="Staff Photo"
+                  class="w-28 h-36 object-cover rounded-xl shadow-xs border-2 border-[#186342]/20"
+                />
+                <label class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#eef4f0] hover:bg-[#186342] text-[#186342] hover:text-white text-xs font-semibold transition-colors cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  Change Photo
+                  <input type="file" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="hidden" />
+                </label>
+              </div>
+              <div class="w-full space-y-1.5 text-xs sm:text-sm">
+                <div class="grid grid-cols-12">
+                  <span class="col-span-5 text-gray-600">Name</span>
+                  <span id="staffCardName" class="col-span-7 font-bold text-gray-900">:John Doe</span>
+                </div>
+                <div class="grid grid-cols-12">
+                  <span class="col-span-5 text-gray-600">IC Number</span>
+                  <span id="staffCardIc" class="col-span-7 font-bold text-gray-900">:0123456789</span>
+                </div>
+                <div class="grid grid-cols-12">
+                  <span class="col-span-5 text-gray-600">Phone Number</span>
+                  <span id="staffCardPhone" class="col-span-7 font-bold text-gray-900">:012-3456789</span>
+                </div>
+                <div class="grid grid-cols-12">
+                  <span class="col-span-5 text-gray-600">Email</span>
+                  <span id="staffCardEmail" class="col-span-7 font-bold text-gray-900 break-all">:staff@marma.org</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center White ADMIN OVERVIEW Card -->
+            <div class="lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#d9e6df] flex flex-col justify-between">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#186342] tracking-tight uppercase mb-6">
+                ADMIN OVERVIEW
+              </h3>
+              <div class="space-y-6 my-auto">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-[#c8e450] flex items-center justify-center flex-shrink-0 text-[#186342]">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-700">Programs Hosted:</p>
+                    <p id="adminMetricPrograms" class="text-lg font-extrabold text-black">4 Total</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-[#c8e450] flex items-center justify-center flex-shrink-0 text-[#186342]">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-700">Average Attendance:</p>
+                    <p id="adminMetricAttendance" class="text-lg font-extrabold text-black">92%</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-[#c8e450] flex items-center justify-center flex-shrink-0 text-[#186342]">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-700">Recent Feedback Rating:</p>
+                    <p id="adminMetricRating" class="text-lg font-extrabold text-black">4.8/5.0 (Excellent)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Forest Green Quick Actions Card -->
+            <div class="lg:col-span-4 bg-[#186342] rounded-3xl p-6 sm:p-7 shadow-sm flex flex-col justify-between text-white">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[#c8e450] text-center mb-4">Quick Actions</h3>
+              <div class="space-y-2.5">
+                <button type="button" onclick="openSubpage('create-program')" class="w-full py-2.5 px-4 rounded-2xl border border-white/25 bg-white/10 hover:bg-[#c8e450] hover:text-[#186342] text-white text-sm font-medium flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                  <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                  Create New Program
+                </button>
+                <button type="button" onclick="openSubpage('track-attendance')" class="w-full py-2.5 px-4 rounded-2xl border border-white/25 bg-white/10 hover:bg-[#c8e450] hover:text-[#186342] text-white text-sm font-medium flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                  <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                  Manage Program Attendance
+                </button>
+                <button type="button" onclick="openSubpage('track-feedback')" class="w-full py-2.5 px-4 rounded-2xl border border-white/25 bg-white/10 hover:bg-[#c8e450] hover:text-[#186342] text-white text-sm font-medium flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                  <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                  Review Feedback Evaluation
+                </button>
+                <button type="button" onclick="openSubpage('generate-report')" class="w-full py-2.5 px-4 rounded-2xl border border-white/25 bg-white/10 hover:bg-[#c8e450] hover:text-[#186342] text-white text-sm font-medium flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                  <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  Generate Report
+                </button>
+                <button type="button" onclick="openSubpage('payment-management')" class="w-full py-2.5 px-4 rounded-2xl border border-white/25 bg-white/10 hover:bg-[#c8e450] hover:text-[#186342] text-white text-sm font-medium flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                  <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                  Payment Management
+                </button>
+                <button type="button" onclick="openSubpage('manage-records')" class="w-full py-2.5 px-4 rounded-2xl border border-[#c8e450] bg-[#c8e450] hover:bg-[#d5ed6b] text-[#186342] text-sm font-bold flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                  <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  Manage Patient &amp; Staff Records
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#186342] px-6 py-3 flex items-center justify-between text-xs sm:text-sm font-medium text-white">
+          <span>MaRMA Malaysia Relief Mind Association</span>
+          <span class="live-footer-date">December 10, 2026</span>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SUBPAGE B: USER / PATIENT PAGE (Unlocked only by Patient Email)   -->
+      <!-- ================================================================= -->
+      <div id="subpage-patient-dashboard" class="portal-subpage hidden flex-1 flex flex-col justify-between dashboard-mint-bg">
+        <div class="p-6 sm:p-10 max-w-7xl w-full mx-auto space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 id="patientWelcomeHeading" class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#186342] tracking-tight uppercase">
+              WELCOME BACK, JOHN DOE
+            </h2>
+            <span id="patientIdBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#186342] text-[#c8e450] text-xs font-bold self-start">
+              User Page • MRM-P001
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Left Profile Card -->
+            <div class="lg:col-span-4 bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-[#d9e6df] flex flex-col items-center justify-center">
+              <div class="flex flex-col items-center mb-5">
+                <img
+                  id="patientProfilePhoto"
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80"
+                  onerror="this.onerror=null;this.src='https://placehold.co/160x200/186342/ffffff?text=Member';"
+                  alt="Participant Photo"
+                  class="w-28 h-36 object-cover rounded-xl shadow-xs border-2 border-[#186342]/20"
+                />
+                <label class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#eef4f0] hover:bg-[#186342] text-[#186342] hover:text-white text-xs font-semibold transition-colors cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  Change Photo
+                  <input type="file" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="hidden" />
+                </label>
+              </div>
+              <div class="w-full space-y-1.5 text-xs sm:text-sm">
+                <div class="grid grid-cols-12">
+                  <span class="col-span-5 text-gray-600">Name</span>
+                  <span id="patientCardName" class="col-span-7 font-bold text-gray-900">:John Doe</span>
+                </div>
+                <div class="grid grid-cols-12">
+                  <span class="col-span-5 text-gray-600">IC Number</span>
+                  <span id="patientCardIc" class="col-span-7 font-bold text-gray-900">:0123456789</span>
+                </div>
+                <div class="grid grid-cols-12">
+                  <span class="col-span-5 text-gray-600">Phone Number</span>
+                  <span id="patientCardPhone" class="col-span-7 font-bold text-gray-900">:012-3456789</span>
+                </div>
+                <div class="grid grid-cols-12">
+                  <span class="col-span-5 text-gray-600">Email</span>
+                  <span id="patientCardEmail" class="col-span-7 font-bold text-gray-900 break-all">:johndoe@gmail.com</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Overview Card -->
+            <div class="lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#d9e6df] flex flex-col justify-between">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#186342] tracking-tight mb-6">
+                Overview
+              </h3>
+              <div class="space-y-8 my-auto">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-[#c8e450] flex items-center justify-center flex-shrink-0 text-[#186342]">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-700">Programs Attended:</p>
+                    <p id="patientMetricAttended" class="text-lg font-extrabold text-black">3 Total</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-[#c8e450] flex items-center justify-center flex-shrink-0 text-[#186342]">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-700">Overall Feedback Rating:</p>
+                    <p id="patientMetricRating" class="text-lg font-extrabold text-black">4.8/5.0 (Excellent)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Forest Green Quick Actions Card -->
+            <div class="lg:col-span-4 bg-[#186342] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between text-white">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[#c8e450] text-center mb-6">Quick Actions</h3>
+              <div class="space-y-4 my-auto">
+                <button type="button" onclick="openSubpage('join-program')" class="w-full py-3.5 px-5 rounded-2xl border border-white/25 bg-white/10 hover:bg-[#c8e450] hover:text-[#186342] text-white text-base font-medium flex items-center justify-center gap-3 transition-all cursor-pointer">
+                  <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  Join Program
+                </button>
+                <button type="button" onclick="openDonationView('portal')" class="w-full py-3.5 px-5 rounded-2xl border border-white/25 bg-white/10 hover:bg-[#c8e450] hover:text-[#186342] text-white text-base font-medium flex items-center justify-center gap-3 transition-all cursor-pointer">
+                  <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                  Make Donation
+                </button>
+                <button type="button" onclick="openSubpage('program-feedback')" class="w-full py-3.5 px-5 rounded-2xl border border-white/25 bg-white/10 hover:bg-[#c8e450] hover:text-[#186342] text-white text-base font-medium flex items-center justify-center gap-3 transition-all cursor-pointer">
+                  <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                  Program Feedback &amp; History
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#186342] px-6 py-3 flex items-center justify-between text-xs sm:text-sm font-medium text-white">
+          <span>MaRMA Malaysia Relief Mind Association</span>
+          <span class="live-footer-date">December 10, 2026</span>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SUBPAGE 1: CREATE NEW PROGRAM (Staff)                             -->
+      <!-- ================================================================= -->
+      <div id="subpage-create-program" class="portal-subpage hidden p-5 sm:p-8 max-w-5xl w-full mx-auto space-y-6">
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="openRoleDashboard()" class="w-10 h-10 rounded-xl border-2 border-[#186342] bg-white hover:bg-[#186342] hover:text-white flex items-center justify-center text-[#186342] font-bold cursor-pointer">
+            &larr;
+          </button>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#186342]">Create New Program</h2>
+        </div>
+
+        <form id="createProgramForm" onsubmit="handleCreateProgram(event)" class="bg-white rounded-3xl border-2 border-[#186342] p-6 sm:p-8 space-y-6">
+          <h3 class="text-lg sm:text-xl font-extrabold uppercase tracking-wide text-[#186342]">GENERAL DETAILS</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-gray-800 mb-1.5">Program Name</label>
+              <input type="text" id="progNameInput" required placeholder="Enter Program Name..." class="w-full px-4 py-2.5 rounded-xl border border-gray-400 text-sm focus:border-[#186342] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-800 mb-1.5">Staff in Charge</label>
+              <select id="progStaffSelect" class="w-full px-4 py-2.5 rounded-xl border border-gray-400 text-sm bg-white focus:border-[#186342] focus:outline-none"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-gray-800 mb-1.5">Description</label>
+              <textarea id="progDescInput" rows="3" required placeholder="Enter Program Description..." class="w-full px-4 py-2.5 rounded-xl border border-gray-400 text-sm focus:border-[#186342] focus:outline-none"></textarea>
+            </div>
+            <div class="space-y-3">
+              <label class="block text-xs font-bold text-gray-800">Date &amp; Time</label>
+              <div class="grid grid-cols-2 gap-3">
+                <input type="date" id="progDateInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 text-sm focus:border-[#186342] focus:outline-none" />
+                <input type="time" id="progTimeInput" required value="09:30" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-400 text-sm focus:border-[#186342] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-800 mb-1">Subsidized Program Fee (RM)</label>
+                <input type="number" id="progFeeInput" min="0" max="50" step="1" value="5" class="w-full px-3.5 py-2 rounded-xl border border-gray-400 text-sm focus:border-[#186342] focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- DELIVERY FORMAT TOGGLE -->
+          <div class="space-y-3">
+            <label class="block text-xs font-extrabold uppercase tracking-wide text-[#186342]">DELIVERY FORMAT</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button
+                type="button"
+                id="btnFormatOnline"
+                onclick="setProgramFormat('Online')"
+                class="p-4 rounded-2xl border-2 border-gray-400 bg-white text-center transition-all cursor-pointer"
+              >
+                <p class="font-extrabold text-sm sm:text-base uppercase">ONLINE PROGRAM</p>
+                <p class="text-xs opacity-80">via platform</p>
+              </button>
+              <button
+                type="button"
+                id="btnFormatPhysical"
+                onclick="setProgramFormat('Physical')"
+                class="p-4 rounded-2xl border-2 border-[#186342] bg-[#186342] text-white text-center transition-all cursor-pointer"
+              >
+                <p class="font-extrabold text-sm sm:text-base">Physical Program</p>
+                <p class="text-xs opacity-90">In-Person at a venue</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- PHYSICAL PROGRAM FIELDS -->
+          <div id="physicalProgramFields" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-800 mb-1.5">Venue Location</label>
+              <input type="text" id="progVenueInput" placeholder="Enter Full Address..." class="w-full px-4 py-2.5 rounded-xl border border-gray-400 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-800 mb-1.5">Seating Capacity</label>
+              <input type="number" id="progCapacityInput" placeholder="Number Of Attendees..." class="w-full px-4 py-2.5 rounded-xl border border-gray-400 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-800 mb-1.5">Facilities Provided</label>
+              <input type="text" id="progFacilitiesInput" placeholder="e.g., Projector, Wheelchair Ramp..." class="w-full px-4 py-2.5 rounded-xl border border-gray-400 text-sm" />
+            </div>
+          </div>
+
+          <!-- ONLINE PROGRAM FIELDS -->
+          <div id="onlineProgramFields" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-800 mb-1.5">Platform Name</label>
+              <input type="text" id="progPlatformInput" placeholder="e.g., Google Meet / Zoom" class="w-full px-4 py-2.5 rounded-xl border border-gray-400 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-800 mb-1.5">Meeting URL</label>
+              <input type="url" id="progUrlInput" placeholder="https://meet.google.com/..." class="w-full px-4 py-2.5 rounded-xl border border-gray-400 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-800 mb-1.5">Meeting ID / Passcode</label>
+              <input type="text" id="progMeetingIdInput" placeholder="e.g., MRM-882-910" class="w-full px-4 py-2.5 rounded-xl border border-gray-400 text-sm" />
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-end gap-3">
+            <button
+              type="button"
+              onclick="openRoleDashboard()"
+              class="px-6 py-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-7 py-2.5 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer"
+            >
+              Save &amp; Publish Program
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SUBPAGE 2: TRACK PATIENT REGISTRATION/ATTENDANCE (Staff)          -->
+      <!-- ================================================================= -->
+      <div id="subpage-track-attendance" class="portal-subpage hidden p-5 sm:p-8 max-w-5xl w-full mx-auto space-y-6">
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="openRoleDashboard()" class="w-10 h-10 rounded-xl border-2 border-[#186342] bg-white hover:bg-[#186342] hover:text-white flex items-center justify-center text-[#186342] font-bold cursor-pointer">
+            &larr;
+          </button>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#186342]">Track Patient Registration/Attendance</h2>
+        </div>
+
+        <div class="bg-white rounded-3xl border-2 border-[#d9e6df] p-6 space-y-3">
+          <h3 class="text-base font-extrabold uppercase tracking-wide text-[#186342]">PROGRAM SELECTION</h3>
+          <label class="block text-xs font-bold text-gray-700">Select Program for Attendance Tracking</label>
+          <div class="flex items-center gap-3 max-w-md">
+            <select
+              id="attendanceProgramSelect"
+              onchange="renderAttendanceList()"
+              class="w-full px-4 py-2.5 rounded-xl border border-gray-400 text-sm bg-white"
+            ></select>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border-2 border-[#186342] p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <h3 class="text-base font-extrabold uppercase tracking-wide text-[#186342]">REGISTRATION LIST &amp; ATTENDANCE</h3>
+              <span id="attendanceCountBadge" class="px-2.5 py-0.5 rounded-full bg-[#e3eee7] text-[#186342] text-xs font-bold">0 Participants</span>
+            </div>
+            <input
+              type="text"
+              id="attendanceSearchInput"
+              oninput="renderAttendanceList()"
+              placeholder="Search participant name or ID..."
+              class="px-3.5 py-1.5 rounded-xl border border-gray-300 text-xs w-full sm:w-60 focus:border-[#186342] focus:outline-none"
+            />
+          </div>
+
+          <div class="grid grid-cols-12 text-xs font-bold text-gray-700 pb-2 border-b border-gray-200">
+            <div class="col-span-5">Participants</div>
+            <div class="col-span-7">Attendance</div>
+          </div>
+
+          <div id="attendanceParticipantsList" class="divide-y divide-gray-200 max-h-[420px] overflow-y-auto pr-2"></div>
+
+          <div class="pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-end gap-3">
+            <button
+              type="button"
+              onclick="clearAttendanceSelection()"
+              class="px-5 py-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-bold cursor-pointer"
+            >
+              Clear Attendance
+            </button>
+            <div class="text-right">
+              <button
+                type="button"
+                onclick="saveAttendanceRecords()"
+                class="px-7 py-2.5 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer"
+              >
+                Save &amp; Confirm Attendance
+              </button>
+              <p class="text-[10px] text-gray-500 mt-1">Updates all patient registration records.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SUBPAGE 3: TRACK FEEDBACK EVALUATION (Staff)                      -->
+      <!-- ================================================================= -->
+      <div id="subpage-track-feedback" class="portal-subpage hidden p-5 sm:p-8 max-w-4xl w-full mx-auto space-y-6">
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="openRoleDashboard()" class="w-10 h-10 rounded-xl border-2 border-[#186342] bg-white hover:bg-[#186342] hover:text-white flex items-center justify-center text-[#186342] font-bold cursor-pointer">
+            &larr;
+          </button>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#186342]">Track Feedback Evaluation</h2>
+        </div>
+
+        <form onsubmit="saveAdminFeedback(event)" class="bg-white rounded-3xl border-2 border-[#186342] p-6 sm:p-8 space-y-6">
+          <div class="flex items-center gap-2 text-base font-bold text-[#186342]">
+            <span class="w-5 h-5 rounded-md bg-[#186342] text-[#c8e450] inline-flex items-center justify-center text-xs">&#10003;</span>
+            <span>Feedback Tracking and Input</span>
+          </div>
+
+          <div class="bg-[#f4f8f5] p-4 rounded-2xl border border-[#d9e6df] space-y-2">
+            <label class="block text-[11px] font-extrabold uppercase text-[#186342]">PROGRAM SELECTION</label>
+            <select id="adminFbProgramSelect" onchange="populateAdminFbParticipants()" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm"></select>
+          </div>
+
+          <div class="space-y-4">
+            <p class="text-xs font-extrabold uppercase text-[#186342]">1. FEEDBACK DETAILS (FROM PARTICIPANT)</p>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Select Participant:</label>
+              <select id="adminFbParticipantSelect" onchange="loadSelectedParticipantFeedback()" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm"></select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1.5">Feedback Status:</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" id="fbStatusYesBtn" onclick="setAdminFbStatus(true)" class="py-2.5 px-4 rounded-xl border-2 border-[#186342] bg-[#e3eee7] text-[#186342] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+                  <span>&#10003;</span> Yes, feedback received
+                </button>
+                <button type="button" id="fbStatusNoBtn" onclick="setAdminFbStatus(false)" class="py-2.5 px-4 rounded-xl border border-gray-300 bg-white text-gray-600 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                  <span>&#9675;</span> No feedback yet
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="adminFbRatingSection" class="space-y-4 pt-2 border-t border-gray-200">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-extrabold uppercase text-[#186342]">FEEDBACK RATING &amp; COMMENTS</p>
+              <span class="text-[11px] italic text-gray-400">Rating range (1-5 Stars)</span>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1.5">Feedback Rating:</label>
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 bg-gray-50">
+                <div id="adminFbStars" class="flex items-center gap-1 text-xl text-amber-400 cursor-pointer"></div>
+                <span id="adminFbRatingBadge" class="ml-2 px-2.5 py-0.5 rounded-md bg-white border border-gray-200 text-xs font-extrabold text-gray-800">4.5 / 5.0</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1.5">Feedback Comment:</label>
+              <textarea
+                id="adminFbCommentInput"
+                maxlength="500"
+                rows="3"
+                oninput="document.getElementById('fbCharCount').textContent = `${this.value.length}/500`"
+                placeholder="Enter participant feedback comment..."
+                class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm"
+              ></textarea>
+              <div class="flex justify-between text-[11px] text-gray-400 mt-1">
+                <span>Only input comment and rating if 'Yes, feedback received' is selected.</span>
+                <span id="fbCharCount">0/500</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-end gap-3">
+            <button type="button" onclick="openRoleDashboard()" class="px-5 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-gray-600 hover:bg-gray-50 cursor-pointer">
+              Cancel
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-xs font-bold shadow-xs cursor-pointer">
+              &#10003; Save Feedback (Confirm)
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SUBPAGE 4: REPORT GENERATION PAGE (Staff)                         -->
+      <!-- ================================================================= -->
+      <div id="subpage-generate-report" class="portal-subpage hidden p-5 sm:p-8 max-w-5xl w-full mx-auto space-y-6">
+        <div class="flex items-center gap-4 no-print">
+          <button type="button" onclick="openRoleDashboard()" class="w-10 h-10 rounded-xl border-2 border-[#186342] bg-white hover:bg-[#186342] hover:text-white flex items-center justify-center text-[#186342] font-bold cursor-pointer">
+            &larr;
+          </button>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#186342]">Report Generation</h2>
+        </div>
+
+        <div class="bg-white rounded-3xl border-2 border-[#186342] p-5 sm:p-6 space-y-3 no-print">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#186342]">REPORT GENERATOR</p>
+          <label class="block text-xs font-bold text-gray-700">Select Program &amp; Retrieve Records</label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <select id="reportProgramSelect" class="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white"></select>
+            <button
+              type="button"
+              onclick="renderProgramReport()"
+              class="px-7 py-2.5 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+            >
+              &#8635; Generate Report
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border-2 border-[#d9e6df] p-5 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase text-gray-500">ATTENDANCE RATE</p>
+              <p id="repAttendanceRate" class="text-3xl font-extrabold text-gray-900 mt-1">87.5%</p>
+              <p id="repAttendanceSub" class="text-xs font-semibold text-[#186342] mt-1">&#10003; Calculated from registered</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-[#e3eee7] text-[#186342] flex items-center justify-center text-lg font-bold">&#128100;</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-[#d9e6df] p-5 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase text-gray-500">AVERAGE RATING</p>
+              <p id="repAvgRating" class="text-3xl font-extrabold text-gray-900 mt-1">4.8 / 5.0</p>
+              <p id="repRatingSub" class="text-xs font-semibold text-amber-500 mt-1">&#9733;&#9733;&#9733;&#9733;&#9733; (reviews)</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center text-xl">&#9733;</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-[#d9e6df] p-5 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase text-gray-500">FEEDBACK RESPONSE</p>
+              <p id="repFbResponse" class="text-3xl font-extrabold text-gray-900 mt-1">87.5%</p>
+              <p id="repFbSub" class="text-xs text-gray-600 mt-1">participants submitted</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-[#e3eee7] text-[#186342] flex items-center justify-center text-lg">&#128172;</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border-2 border-[#186342] p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold uppercase text-[#186342]">PROGRAM REPORT DETAILS</h3>
+            <span class="text-xs font-semibold text-gray-500">Summary View</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-gray-200 text-[11px] uppercase text-gray-500">
+                  <th class="py-3">PATIENT NAME &amp; ID</th>
+                  <th class="py-3">ATTENDANCE</th>
+                  <th class="py-3">RATING</th>
+                  <th class="py-3">PARTICIPANT FEEDBACK</th>
+                </tr>
+              </thead>
+              <tbody id="reportDetailsTableBody" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
+
+          <div class="pt-3 flex flex-wrap justify-end gap-3 no-print">
+            <button
+              type="button"
+              onclick="window.print()"
+              class="px-5 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-xs font-bold text-gray-800 flex items-center gap-2 cursor-pointer"
+            >
+              &#128424; Print Report
+            </button>
+            <button
+              type="button"
+              onclick="exportProgramReportCsv()"
+              class="px-6 py-2.5 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
+            >
+              &#11015; Export Summary
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SUBPAGE 5: JOIN PROGRAM PAGE (User / Patient)                     -->
+      <!-- ================================================================= -->
+      <div id="subpage-join-program" class="portal-subpage hidden p-5 sm:p-8 max-w-4xl w-full mx-auto space-y-6">
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="openRoleDashboard()" class="w-10 h-10 rounded-xl border-2 border-[#186342] bg-white hover:bg-[#186342] hover:text-white flex items-center justify-center text-[#186342] font-bold cursor-pointer">
+            &larr;
+          </button>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#186342]">Join Program</h2>
+        </div>
+
+        <form onsubmit="handlePatientJoinProgram(event)" class="bg-white rounded-3xl border-2 border-[#186342] p-6 sm:p-8 space-y-6">
+          <div class="bg-[#f4f8f5] p-4 rounded-2xl border border-[#d9e6df] space-y-2">
+            <label class="block text-xs font-extrabold uppercase text-[#186342]">PROGRAM SELECTION</label>
+            <label class="block text-xs font-semibold text-gray-700">Select Program to Join:</label>
+            <select id="joinProgramSelect" onchange="updateJoinProgramFee()" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm"></select>
+          </div>
+
+          <div id="duplicateRegistrationAlert" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold">
+            You have already paid for this program. Duplicate payments are blocked.
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#186342]">PARTICIPANT &amp; CAREGIVER DETAILS</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Patient/Participant Name:</label>
+                <input type="text" id="joinPatientName" required class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-gray-50" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Patient ID (MaRMA Ref):</label>
+                <input type="text" id="joinPatientId" readonly class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-gray-100 font-bold text-[#186342]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Caregiver Name (if applicable):</label>
+                <input type="text" id="joinCaregiver" placeholder="e.g., Encik Doe (Father/Guardian)" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Contact Number:</label>
+                <input type="text" id="joinContact" required placeholder="e.g., 012-3456789" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Attendance Mode:</label>
+                <select id="joinMode" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+                  <option value="In-Person">In-Person (On-Site Community Center)</option>
+                  <option value="Online">Online (Remote / Virtual Link)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Payment Method (RM 0 - RM 10):</label>
+                <select id="joinPaymentMethod" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+                  <option value="DuitNow QR">DuitNow QR / E-Wallet</option>
+                  <option value="FPX Online Banking">FPX Online Banking</option>
+                  <option value="Cash at Counter">Cash at Counter</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="px-4 py-2 rounded-xl bg-[#e3eee7] border border-[#186342] text-[#186342] text-xs font-extrabold uppercase">
+              FIXED SUBSIDIZED FEE: <span id="joinFeeDisplay">RM 5.00</span>
+            </div>
+            <div class="flex gap-3">
+              <button type="button" onclick="openRoleDashboard()" class="px-5 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-gray-600 hover:bg-gray-50 cursor-pointer">
+                Cancel
+              </button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-xs font-bold shadow-xs cursor-pointer">
+                Confirm &amp; Register Participant
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SUBPAGE 6: DONATION PAGE (Public & User)                          -->
+      <!-- ================================================================= -->
+      <div id="subpage-donation" class="portal-subpage hidden p-5 sm:p-8 max-w-4xl w-full mx-auto space-y-6">
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="returnFromDonation()" class="w-10 h-10 rounded-xl border-2 border-[#186342] bg-white hover:bg-[#186342] hover:text-white flex items-center justify-center text-[#186342] font-bold cursor-pointer">
+            &larr;
+          </button>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#186342]">Donation</h2>
+        </div>
+
+        <form onsubmit="handleRecordDonation(event)" class="bg-white rounded-3xl border-2 border-[#186342] p-6 sm:p-8 space-y-5">
+          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#186342]">
+            <span>&#128176;</span> NEW DONATION ENTRY
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Donor Full Name:</label>
+              <input type="text" id="donEntryName" required placeholder="e.g., John Doe" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Email / Phone:</label>
+              <input type="text" id="donEntryContact" required placeholder="e.g., johndoe@gmail.com / 012-3456789" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Donor Type:</label>
+              <select id="donEntryType" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+                <option value="Individual">Individual</option>
+                <option value="Corporate">Corporate</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-2">Select Donation Tier (RM):</label>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <button type="button" onclick="selectDonationTier(10, this)" class="don-tier-btn py-2.5 rounded-xl border border-gray-400 text-xs font-bold hover:border-[#186342] cursor-pointer">RM 10</button>
+              <button type="button" onclick="selectDonationTier(30, this)" class="don-tier-btn py-2.5 rounded-xl border-2 border-[#186342] bg-[#186342] text-white text-xs font-bold cursor-pointer">RM 30</button>
+              <button type="button" onclick="selectDonationTier(50, this)" class="don-tier-btn py-2.5 rounded-xl border border-gray-400 text-xs font-bold hover:border-[#186342] cursor-pointer">RM 50</button>
+              <button type="button" onclick="selectDonationTier(100, this)" class="don-tier-btn py-2.5 rounded-xl border border-gray-400 text-xs font-bold hover:border-[#186342] cursor-pointer">RM 100</button>
+              <button type="button" onclick="selectDonationTier('custom', this)" class="don-tier-btn py-2.5 rounded-xl border border-gray-400 text-xs font-bold hover:border-[#186342] cursor-pointer">Custom</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Contribution Amount (RM):</label>
+              <input type="number" id="donEntryAmount" min="1" step="1" value="30" required class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Payment Method:</label>
+              <select id="donEntryMethod" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+                <option value="DuitNow QR">DuitNow QR / E-Wallet</option>
+                <option value="FPX Online Banking">FPX Online Banking</option>
+                <option value="Cash / Cheque">Cash / Cheque</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-3 p-3.5 rounded-xl bg-[#f4f8f5] border border-[#d9e6df] cursor-pointer">
+            <input type="checkbox" id="donEntryTaxReceipt" class="w-4 h-4 accent-[#186342]" />
+            <span class="text-xs font-bold text-[#186342]">Issue Tax Exemption Receipt (LHDN Approved)</span>
+          </label>
+
+          <div class="flex justify-end gap-3 pt-1">
+            <button type="button" onclick="returnFromDonation()" class="px-5 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-gray-600 hover:bg-gray-50 cursor-pointer">
+              Cancel
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-xs font-bold shadow-xs cursor-pointer">
+              &#9829; Record Donation
+            </button>
+          </div>
+        </form>
+
+        <div class="bg-white rounded-3xl border-2 border-[#d9e6df] p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#186342]">RECENT CONTRIBUTIONS</h3>
+            <span class="text-xs text-gray-500">Live Records</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-gray-200 text-[11px] uppercase text-gray-500">
+                  <th class="py-2.5">DONOR NAME</th>
+                  <th class="py-2.5">AMOUNT (RM)</th>
+                  <th class="py-2.5">PAYMENT METHOD</th>
+                  <th class="py-2.5">DATE</th>
+                  <th class="py-2.5">TAX RECEIPT STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="recentDonationsTableBody" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SUBPAGE 7: PROGRAM FEEDBACK & HISTORY (User / Patient)            -->
+      <!-- ================================================================= -->
+      <div id="subpage-program-feedback" class="portal-subpage hidden p-5 sm:p-8 max-w-5xl w-full mx-auto space-y-6">
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="openRoleDashboard()" class="w-10 h-10 rounded-xl border-2 border-[#186342] bg-white hover:bg-[#186342] hover:text-white flex items-center justify-center text-[#186342] font-bold cursor-pointer">
+            &larr;
+          </button>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#186342]">Program Feedback</h2>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-[#d9e6df] p-6 space-y-2">
+          <p class="text-[11px] font-extrabold uppercase text-[#186342]">MY ATTENDED PROGRAM SELECTION</p>
+          <p class="text-xs text-gray-600">Select one of your attended programs to review or edit your feedback:</p>
+          <select id="patientAttendedProgramSelect" onchange="loadPatientFeedbackEditor()" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white"></select>
+        </div>
+
+        <form onsubmit="savePatientUpdatedFeedback(event)" class="bg-white rounded-3xl border border-[#d9e6df] p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-extrabold uppercase text-[#186342]">MY VERIFIED FEEDBACK RECORD</p>
+              <h3 id="patientFbProgramTitle" class="text-lg font-extrabold text-gray-900">Community Integration Gathering</h3>
+              <p id="patientFbProgramMeta" class="text-xs text-gray-500">Attended • Mode: In-Person</p>
+            </div>
+            <span class="px-3.5 py-1 rounded-full bg-[#186342] text-white text-xs font-bold">&#10003; Attended</span>
+          </div>
+
+          <div class="rounded-2xl border-2 border-[#186342] p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <p id="patientFbEditorTitle" class="text-xs font-extrabold uppercase text-[#186342]">UPDATE FEEDBACK</p>
+              <span class="text-[11px] text-gray-400">Editing Live</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Change Rating:</label>
+                <select id="patientFbRatingSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-bold text-amber-600 bg-white">
+                  <option value="5.0">&#9733;&#9733;&#9733;&#9733;&#9733; (5.0 / 5.0 - Excellent)</option>
+                  <option value="4.5" selected>&#9733;&#9733;&#9733;&#9733;&#189; (4.5 / 5.0 - Very Good)</option>
+                  <option value="4.0">&#9733;&#9733;&#9733;&#9733; (4.0 / 5.0 - Good)</option>
+                  <option value="3.5">&#9733;&#9733;&#9733;&#189; (3.5 / 5.0 - Satisfactory)</option>
+                  <option value="3.0">&#9733;&#9733;&#9733; (3.0 / 5.0 - Average)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Submission Date:</label>
+                <input type="text" id="patientFbDateInput" readonly class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-gray-100 text-gray-600" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Update Your Feedback Comment:</label>
+              <textarea id="patientFbCommentTextarea" rows="2" required class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm"></textarea>
+            </div>
+
+            <div class="flex justify-end gap-3">
+              <button type="button" onclick="loadPatientFeedbackEditor()" class="px-5 py-2 rounded-xl border border-gray-300 text-xs font-semibold text-gray-600 cursor-pointer">Cancel</button>
+              <button type="submit" class="px-6 py-2 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-xs font-bold cursor-pointer">
+                &#128190; Save Updated Feedback
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="bg-white rounded-3xl border border-[#d9e6df] p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="patientHistoryTableHeading" class="text-xs font-extrabold uppercase text-[#186342]">ATTENDANCE &amp; FEEDBACK HISTORY</h3>
+            <span id="patientHistoryCountBadge" class="text-xs font-semibold text-gray-500">0 Completed Programs</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-gray-200 text-[11px] uppercase text-gray-500">
+                  <th class="py-2.5">PROGRAM NAME</th>
+                  <th class="py-2.5">ATTENDED DATE</th>
+                  <th class="py-2.5">FEE PAID</th>
+                  <th class="py-2.5">MY RATING</th>
+                  <th class="py-2.5">STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="patientHistoryTableBody" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SUBPAGE 8: PAYMENT MANAGEMENT (Staff)                             -->
+      <!-- ================================================================= -->
+      <div id="subpage-payment-management" class="portal-subpage hidden p-5 sm:p-8 max-w-5xl w-full mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+          <div class="flex items-center gap-4">
+            <button type="button" onclick="openRoleDashboard()" class="w-10 h-10 rounded-xl border-2 border-[#186342] bg-white hover:bg-[#186342] hover:text-white flex items-center justify-center text-[#186342] font-bold cursor-pointer">
+              &larr;
+            </button>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#186342]">Payment Management</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" id="payTabRecord" onclick="switchPaymentTab('record')" class="px-4 py-2 rounded-xl bg-[#186342] text-white text-xs font-bold leading-tight text-center cursor-pointer">
+              Record<br/>Payment
+            </button>
+            <button type="button" id="payTabStatus" onclick="switchPaymentTab('status')" class="px-4 py-2 rounded-xl border-2 border-[#186342] bg-white text-[#186342] text-xs font-bold leading-tight text-center cursor-pointer">
+              Check<br/>Status
+            </button>
+            <button type="button" id="payTabReport" onclick="switchPaymentTab('report')" class="px-4 py-2 rounded-xl border-2 border-[#186342] bg-white text-[#186342] text-xs font-bold leading-tight text-center cursor-pointer">
+              Generate<br/>Report
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: RECORD NEW PAYMENT -->
+        <form id="paymentTabRecordView" onsubmit="handleRecordParticipantPayment(event)" class="bg-white rounded-3xl border-2 border-[#186342] p-6 sm:p-8 space-y-6">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#186342]">1. RECORD NEW PAYMENT</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Select Patient</label>
+              <select id="payPatientSelect" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Select Program</label>
+              <select id="payProgramSelect" onchange="updatePaymentRecordRate()" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white"></select>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#f4f8f5] border border-[#d9e6df] p-4 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-extrabold uppercase text-[#186342]">PROGRAM FEE (FIXED RATE)</p>
+              <p class="text-xs text-gray-500">Standard subsidies applied to all participants</p>
+            </div>
+            <p id="payFixedRateDisplay" class="text-xl sm:text-2xl font-extrabold text-[#186342]">RM 5.00</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Payment Method</label>
+              <select id="payMethodSelect" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+                <option value="Cash">Cash</option>
+                <option value="DuitNow QR">DuitNow QR</option>
+                <option value="FPX Online Banking">FPX Online Banking</option>
+                <option value="Waived">Waived</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Payment Date</label>
+              <input type="date" id="payDateInput" required class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Staff ID in Charge</label>
+              <input type="text" id="payStaffIdInput" readonly value="STF-101 (Staff)" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-gray-100 text-gray-600" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Notes / Remarks</label>
+            <input type="text" id="payNotesInput" placeholder="Optional notes (e.g. receipt reference)..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm" />
+          </div>
+
+          <div class="flex justify-end gap-3 pt-2">
+            <button type="button" onclick="document.getElementById('payNotesInput').value='';" class="px-5 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-gray-600 hover:bg-gray-50 cursor-pointer">
+              Reset Form
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-xs font-bold shadow-xs cursor-pointer">
+              Record Payment &amp; Save
+            </button>
+          </div>
+        </form>
+
+        <!-- TAB 2: CHECK PAYMENT STATUS -->
+        <div id="paymentTabStatusView" class="hidden bg-white rounded-3xl border-2 border-[#186342] p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="text"
+              id="paySearchInput"
+              oninput="renderPaymentStatusTable()"
+              placeholder="Search patient name, ID, or program..."
+              class="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 text-sm"
+            />
+            <select id="payStatusFilter" onchange="renderPaymentStatusTable()" class="px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+              <option value="ALL">All Statuses</option>
+              <option value="Paid">Paid</option>
+              <option value="Free / Waived">Free / Waived</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-[#f4f8f5] border-b border-gray-200 text-xs font-bold text-[#186342]">
+                  <th class="py-3 px-3">Patient</th>
+                  <th class="py-3 px-3">Program</th>
+                  <th class="py-3 px-3">Fee Rate</th>
+                  <th class="py-3 px-3">Method</th>
+                  <th class="py-3 px-3">Date</th>
+                  <th class="py-3 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="paymentStatusTableBody" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: GENERATE PAYMENT REPORT -->
+        <div id="paymentTabReportView" class="hidden bg-white rounded-3xl border-2 border-[#186342] p-6 sm:p-8 space-y-8">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-[#f4f8f5] border border-[#d9e6df]">
+              <p class="text-[11px] font-bold uppercase text-gray-500">TOTAL REVENUE</p>
+              <p id="payReportTotalRevenue" class="text-2xl sm:text-3xl font-extrabold text-[#186342] mt-1">RM 15.00</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#f4f8f5] border border-[#d9e6df]">
+              <p class="text-[11px] font-bold uppercase text-gray-500">PAID REGISTRATIONS</p>
+              <p id="payReportPaidCount" class="text-2xl sm:text-3xl font-extrabold text-[#186342] mt-1">2</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#f4f8f5] border border-[#d9e6df]">
+              <p class="text-[11px] font-bold uppercase text-gray-500">FREE / WAIVED SESSIONS</p>
+              <p id="payReportWaivedCount" class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1">1</p>
+            </div>
+          </div>
+
+          <div class="flex justify-end no-print">
+            <button
+              type="button"
+              onclick="window.print()"
+              class="px-6 py-2.5 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-xs sm:text-sm font-bold cursor-pointer"
+            >
+              Print Report
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SUBPAGE 9: MANAGE PATIENT & STAFF RECORDS (Staff)                 -->
+      <!-- ================================================================= -->
+      <div id="subpage-manage-records" class="portal-subpage hidden p-5 sm:p-8 max-w-5xl w-full mx-auto space-y-6">
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="openRoleDashboard()" class="w-10 h-10 rounded-xl border-2 border-[#186342] bg-white hover:bg-[#186342] hover:text-white flex items-center justify-center text-[#186342] font-bold cursor-pointer">
+            &larr;
+          </button>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#186342]">Manage Patient &amp; Staff Records</h2>
+        </div>
+
+        <form onsubmit="handleSaveMemberRecord(event)" class="bg-white rounded-3xl border-2 border-[#186342] p-6 space-y-4">
+          <h3 id="recordFormTitle" class="text-xs font-extrabold uppercase tracking-wider text-[#186342]">ADD OR UPDATE PATIENT / STAFF RECORD</h3>
+          <input type="hidden" id="editRecordId" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Full Name</label>
+              <input type="text" id="recNameInput" required placeholder="e.g., Aina Sofea" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Role</label>
+              <select id="recRoleInput" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+                <option value="patient">Patient / Participant</option>
+                <option value="staff">Staff / Secretary</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">IC Number</label>
+              <input type="text" id="recIcInput" required placeholder="010512101234" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Phone Number</label>
+              <input type="text" id="recPhoneInput" required placeholder="012-3456789" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Email Address</label>
+              <input type="email" id="recEmailInput" required placeholder="member@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Personal / Medical Notes</label>
+              <input type="text" id="recMedicalInput" placeholder="e.g., Prefers morning peer circles" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-1">
+            <button type="button" onclick="resetRecordForm()" class="px-5 py-2 rounded-xl border border-gray-300 text-xs font-semibold text-gray-600 cursor-pointer">
+              Clear
+            </button>
+            <button type="submit" class="px-6 py-2 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-xs font-bold cursor-pointer">
+              Save Record &amp; Generate ID
+            </button>
+          </div>
+        </form>
+
+        <div class="bg-white rounded-3xl border border-[#d9e6df] p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#186342]">REGISTERED DATABASE RECORDS</h3>
+            <input type="text" id="recordSearchInput" oninput="renderRecordsTable()" placeholder="Search by ID, Name, IC, or Role..." class="px-4 py-2 rounded-xl border border-gray-300 text-xs w-full sm:w-64" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-gray-200 text-[11px] uppercase text-gray-500">
+                  <th class="py-2.5">SYSTEM ID</th>
+                  <th class="py-2.5">NAME &amp; EMAIL</th>
+                  <th class="py-2.5">ROLE</th>
+                  <th class="py-2.5">IC &amp; PHONE</th>
+                  <th class="py-2.5">NOTES</th>
+                  <th class="py-2.5 text-right">ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FORGOT PASSWORD MODAL (Unlocks Locked Account)                        -->
+  <!-- ===================================================================== -->
+  <div id="forgotPasswordModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold text-[#186342]">Reset &amp; Unlock Account</h3>
+        <button type="button" onclick="closeForgotPasswordModal()" class="text-gray-400 hover:text-gray-700 text-lg font-bold cursor-pointer">&times;</button>
+      </div>
+      <p class="text-xs text-gray-600 leading-relaxed">
+        Enter your registered email address and a new password (minimum 8 characters) to reset your credentials and unlock your account.
+      </p>
+      <form onsubmit="handleForgotPasswordReset(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Registered Email</label>
+          <input type="email" id="fpEmailInput" required placeholder="example@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">New Password (Min 8 Characters)</label>
+          <div class="relative">
+            <input type="password" id="fpNewPassInput" required minlength="8" placeholder="NewPass123" class="w-full px-4 py-2.5 pr-12 rounded-xl border border-gray-300 text-sm" />
+            <button
+              type="button"
+              onclick="togglePasswordVisibility('fpNewPassInput', this)"
+              aria-label="Toggle password visibility"
+              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-500 hover:text-[#186342] cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeForgotPasswordModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-semibold text-gray-600 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#186342] hover:bg-[#104930] text-white text-xs font-bold cursor-pointer">Reset &amp; Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT & LOCALSTORAGE STATE                           -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'marma_csms_v3_human';
+
+    const DEFAULT_DB = {
+      users: [
+        {
+          id: 'STF-101',
+          name: 'John Doe',
+          email: 'staff@marma.org',
+          password: 'Staff123',
+          role: 'staff',
+          ic: '0123456789',
+          phone: '012-3456789',
+          medicalNotes: 'Head Secretary • Program & Operations Coordinator'
+        },
+        {
+          id: 'MRM-P001',
+          name: 'John Doe',
+          email: 'johndoe@gmail.com',
+          password: 'Patient123',
+          role: 'patient',
+          ic: '0123456789',
+          phone: '012-3456789',
+          medicalNotes: 'Active participant in peer recovery circles'
+        },
+        {
+          id: 'MRM-P002',
+          name: 'Nurul Aina binti Zulkifli',
+          email: 'nurul.aina@gmail.com',
+          password: 'Patient123',
+          role: 'patient',
+          ic: '950814105421',
+          phone: '013-9823411',
+          medicalNotes: 'Caregiver accompaniment requested'
+        },
+        {
+          id: 'MRM-P003',
+          name: 'Kelvin Tan Wei Ming',
+          email: 'kelvintan@gmail.com',
+          password: 'Patient123',
+          role: 'patient',
+          ic: '981102045119',
+          phone: '017-6629012',
+          medicalNotes: 'Prefers remote / online wellness workshops'
+        }
+      ],
+      programs: [
+        {
+          id: 'PRG-001',
+          name: 'Community Integration Gathering',
+          staffInCharge: 'John Doe (STF-101)',
+          description: 'Peer recovery circle and social support gathering in Shah Alam.',
+          date: '2026-09-13',
+          time: '09:30',
+          format: 'Physical',
+          venue: 'Dewan Komuniti Shah Alam, Seksyen 7',
+          capacity: 40,
+          facilities: 'Projector, Wheelchair Ramp, Refreshments',
+          platform: '',
+          url: '',
+          meetingId: '',
+          fee: 5.00
+        },
+        {
+          id: 'PRG-002',
+          name: 'Caregiver Skills Training',
+          staffInCharge: 'John Doe (STF-101)',
+          description: 'Practical mental health first-aid and communication skills for family caregivers.',
+          date: '2026-10-12',
+          time: '10:00',
+          format: 'Physical',
+          venue: 'MaRMA Resource Center, Melaka',
+          capacity: 30,
+          facilities: 'Audio System, Workbook Kits',
+          platform: '',
+          url: '',
+          meetingId: '',
+          fee: 10.00
+        },
+        {
+          id: 'PRG-003',
+          name: 'Art Therapy & Mental Wellness',
+          staffInCharge: 'John Doe (STF-101)',
+          description: 'Guided expressive art and mindfulness session from the comfort of home.',
+          date: '2026-08-20',
+          time: '14:30',
+          format: 'Online',
+          venue: '',
+          capacity: 60,
+          facilities: '',
+          platform: 'Google Meet',
+          url: 'https://meet.google.com/mrm-art-2026',
+          meetingId: 'MRM-ART-820',
+          fee: 0.00
+        },
+        {
+          id: 'PRG-004',
+          name: 'Community Outreach & Re-integration - Malacca',
+          staffInCharge: 'John Doe (STF-101)',
+          description: 'Holistic community wellness check-in and resilience workshop in Merlimau, Melaka.',
+          date: '2026-12-18',
+          time: '09:00',
+          format: 'Physical',
+          venue: 'Balai Raya Merlimau, Melaka',
+          capacity: 50,
+          facilities: 'Wheelchair Access, Counseling Booths',
+          platform: '',
+          url: '',
+          meetingId: '',
+          fee: 5.00
+        }
+      ],
+      registrations: [
+        {
+          id: 'REG-001',
+          programId: 'PRG-001',
+          patientId: 'MRM-P001',
+          patientName: 'John Doe',
+          caregiver: 'Encik Doe',
+          contact: '012-3456789',
+          mode: 'In-Person',
+          attendance: 'Attended',
+          feePaid: 5.00,
+          paymentMethod: 'DuitNow QR',
+          paymentStatus: 'Paid',
+          date: '2026-09-13',
+          feedbackReceived: true,
+          rating: 4.5,
+          comment: 'Very welcoming circle, felt genuinely heard.',
+          feedbackDate: '2026-09-13'
+        },
+        {
+          id: 'REG-002',
+          programId: 'PRG-001',
+          patientId: 'MRM-P002',
+          patientName: 'Nurul Aina binti Zulkifli',
+          caregiver: 'Puan Mariam',
+          contact: '013-9823411',
+          mode: 'In-Person',
+          attendance: 'Excused',
+          feePaid: 5.00,
+          paymentMethod: 'Cash',
+          paymentStatus: 'Paid',
+          date: '2026-09-13',
+          feedbackReceived: false,
+          rating: 0,
+          comment: '',
+          feedbackDate: ''
+        },
+        {
+          id: 'REG-003',
+          programId: 'PRG-001',
+          patientId: 'MRM-P003',
+          patientName: 'Kelvin Tan Wei Ming',
+          caregiver: '',
+          contact: '017-6629012',
+          mode: 'In-Person',
+          attendance: 'Attended',
+          feePaid: 5.00,
+          paymentMethod: 'DuitNow QR',
+          paymentStatus: 'Paid',
+          date: '2026-09-13',
+          feedbackReceived: true,
+          rating: 4.6,
+          comment: 'Helpful sharing session and friendly facilitators.',
+          feedbackDate: '2026-09-13'
+        },
+        {
+          id: 'REG-004',
+          programId: 'PRG-002',
+          patientId: 'MRM-P001',
+          patientName: 'John Doe',
+          caregiver: 'Encik Doe',
+          contact: '012-3456789',
+          mode: 'In-Person',
+          attendance: 'Attended',
+          feePaid: 10.00,
+          paymentMethod: 'DuitNow QR',
+          paymentStatus: 'Paid',
+          date: '2026-10-12',
+          feedbackReceived: true,
+          rating: 5.0,
+          comment: 'Practical caregiver techniques that helped our family immediately.',
+          feedbackDate: '2026-10-12'
+        },
+        {
+          id: 'REG-005',
+          programId: 'PRG-003',
+          patientId: 'MRM-P001',
+          patientName: 'John Doe',
+          caregiver: '',
+          contact: '012-3456789',
+          mode: 'Online',
+          attendance: 'Attended',
+          feePaid: 0.00,
+          paymentMethod: 'Waived',
+          paymentStatus: 'Free / Waived',
+          date: '2026-08-20',
+          feedbackReceived: true,
+          rating: 4.5,
+          comment: 'Calm and relaxing evening art session from home.',
+          feedbackDate: '2026-08-20'
+        }
+      ],
+      donations: [
+        {
+          id: 'DON-001',
+          donorName: 'Ahmad Zulkifli',
+          contact: 'ahmad.z@gmail.com / 019-2219088',
+          donorType: 'Individual',
+          amount: 100.00,
+          method: 'DuitNow QR',
+          date: '2026-11-01',
+          taxReceipt: 'Issued (TAX-8840)'
+        },
+        {
+          id: 'DON-002',
+          donorName: 'Merlimau Pharmacy Sdn Bhd',
+          contact: 'accounts@merlimaupharmacy.my',
+          donorType: 'Corporate',
+          amount: 50.00,
+          method: 'FPX Online Banking',
+          date: '2026-10-31',
+          taxReceipt: 'Issued (TAX-8839)'
+        },
+        {
+          id: 'DON-003',
+          donorName: 'Anonymous Donor',
+          contact: '012-3456789',
+          donorType: 'Individual',
+          amount: 30.00,
+          method: 'Cash / Cheque',
+          date: '2026-10-30',
+          taxReceipt: 'Not Required'
+        }
+      ],
+      failedAttempts: {},
+      lockedUntil: {}
+    };
+
+    let db = null;
+    let currentUser = null;
+    let pendingRegAvatarDataUrl = '';
+    const DEFAULT_AVATAR_URL = 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80';
+    let donationReturnContext = 'landing';
+    let currentProgramFormat = 'Physical';
+    let adminFbHasFeedback = true;
+    let adminFbSelectedRating = 4.5;
+    let sidebarCollapsed = false;
+    let breathInterval = null;
+    let breathElapsed = 0;
+
+    function togglePasswordVisibility(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      if (!input || !btnEl) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btnEl.innerHTML = isHidden
+        ? '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>'
+        : '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>';
+    }
+
+    function compressImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 320;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxDim) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else if (h >= w && h > maxDim) {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleRegistrationAvatarPreview(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, (dataUrl) => {
+        pendingRegAvatarDataUrl = dataUrl;
+        const preview = document.getElementById('regAvatarPreview');
+        if (preview) preview.src = dataUrl;
+      });
+    }
+
+    function handleProfilePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !currentUser) return;
+      compressImageFile(file, (dataUrl) => {
+        currentUser.avatar = dataUrl;
+        const idx = db.users.findIndex(u => u.id === currentUser.id);
+        if (idx !== -1) db.users[idx].avatar = dataUrl;
+        saveDb();
+        syncUserAvatarImages();
+        showToast('Profile picture updated!');
+      });
+    }
+
+    function syncUserAvatarImages() {
+      const src = (currentUser && currentUser.avatar) ? currentUser.avatar : DEFAULT_AVATAR_URL;
+      const sidebarImg = document.getElementById('sidebarAvatar');
+      const staffImg = document.getElementById('staffProfilePhoto');
+      const patientImg = document.getElementById('patientProfilePhoto');
+      if (sidebarImg) sidebarImg.src = src;
+      if (staffImg) staffImg.src = src;
+      if (patientImg) patientImg.src = src;
+    }
+
+    function loadDb() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          db = JSON.parse(raw);
+        } else {
+          db = JSON.parse(JSON.stringify(DEFAULT_DB));
+          saveDb();
+        }
+      } catch (err) {
+        db = JSON.parse(JSON.stringify(DEFAULT_DB));
+      }
+      if (!db.failedAttempts) db.failedAttempts = {};
+      if (!db.lockedUntil) db.lockedUntil = {};
+    }
+
+    function saveDb() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (err) {
+        console.warn('Could not persist to localStorage:', err);
+      }
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-700 text-white' : 'bg-[#1b5e42] text-white border border-[#d8e267]/50';
+      toast.className = `${bg} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold pointer-events-auto transition-all`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    function navigateTo(viewName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewName === 'landing') {
+        renderLandingPrograms();
+        updateLandingAuthState();
+      } else if (viewName === 'login') {
+        resetLoginErrorState();
+      } else if (viewName === 'register') {
+        resetRegisterErrorState();
+      }
+    }
+
+    function updateLandingAuthState() {
+      const bar = document.getElementById('landingAuthBar');
+      const btn = document.getElementById('utilityLoginBtn');
+      const badge = document.getElementById('landingAuthRoleBadge');
+      const greeting = document.getElementById('landingAuthGreeting');
+      const goBtn = document.getElementById('landingGoPortalBtn');
+
+      if (currentUser) {
+        if (bar) bar.classList.remove('hidden');
+        if (btn) btn.textContent = currentUser.role === 'staff' ? 'Staff Page' : 'User Page';
+        if (badge) badge.textContent = currentUser.role === 'staff' ? 'Staff Portal' : 'Member Portal';
+        if (greeting) greeting.textContent = `Signed in as ${currentUser.name} (${currentUser.id})`;
+        if (goBtn) goBtn.textContent = currentUser.role === 'staff' ? 'Open Staff Page \u2192' : 'Open User Page \u2192';
+      } else {
+        if (bar) bar.classList.add('hidden');
+        if (btn) btn.textContent = 'Login';
+      }
+    }
+
+    function handleTopAuthButton() {
+      if (currentUser) {
+        openRoleDashboard();
+      } else {
+        navigateTo('login');
+      }
+    }
+
+    function handleJoinProgramFromLanding() {
+      if (!currentUser) {
+        showToast('Please sign in or create a Member account first.', 'error');
+        navigateTo('login');
+        return;
+      }
+      if (currentUser.role === 'staff') {
+        openSubpage('track-attendance');
+      } else {
+        openSubpage('join-program');
+      }
+    }
+
+    function renderLandingPrograms() {
+      const grid = document.getElementById('landingProgramsGrid');
+      if (!grid || !db) return;
+
+      grid.innerHTML = db.programs.slice(0, 3).map(prog => {
+        const isOnline = prog.format === 'Online';
+        const feeText = Number(prog.fee) === 0 ? 'Free (RM 0)' : `RM ${Number(prog.fee).toFixed(2)}`;
+        return `
+          <div class="bg-[#faf7f2] rounded-3xl p-6 border border-[#e4dfd5] flex flex-col justify-between hover:border-[#1b5e42] transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold ${isOnline ? 'bg-blue-50 text-blue-700' : 'bg-[#eef4f0] text-[#1b5e42]'}">
+                  ${isOnline ? 'Online Session' : 'In-Person Gathering'}
+                </span>
+                <span class="text-xs font-extrabold text-[#1b5e42]">${feeText}</span>
+              </div>
+              <h4 class="font-serif text-lg font-semibold text-[#182c22] leading-snug">${escapeHtml(prog.name)}</h4>
+              <p class="text-xs text-[#52635a] mt-2 leading-relaxed">${escapeHtml(prog.description)}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#e4dfd5] space-y-1 text-xs text-[#3b4d43]">
+              <p><strong>Date:</strong> ${escapeHtml(prog.date)} at ${escapeHtml(prog.time)}</p>
+              <p><strong>${isOnline ? 'Platform' : 'Venue'}:</strong> ${escapeHtml(isOnline ? prog.platform : prog.venue)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 1-MINUTE GROUNDING BREATH (4s Inhale -> 4s Hold -> 4s Exhale x 5 Cycles)
+    // -----------------------------------------------------------------------
+    function renderBreathingStep() {
+      const phaseEl = document.getElementById('breathPhaseText');
+      const timerEl = document.getElementById('breathTimerText');
+      const cycleEl = document.getElementById('breathCycleText');
+      const circleEl = document.getElementById('breathCircle');
+      if (!phaseEl || !timerEl || !cycleEl || !circleEl) return;
+
+      const cycleIndex = Math.floor(breathElapsed / 12) + 1;
+      const secInCycle = breathElapsed % 12;
+      const countdown = 4 - (secInCycle % 4);
+
+      if (secInCycle < 4) {
+        phaseEl.textContent = 'Inhale';
+        circleEl.style.transform = 'scale(1.12)';
+      } else if (secInCycle < 8) {
+        phaseEl.textContent = 'Hold';
+        circleEl.style.transform = 'scale(1.12)';
+      } else {
+        phaseEl.textContent = 'Exhale';
+        circleEl.style.transform = 'scale(0.95)';
+      }
+
+      timerEl.textContent = `${countdown}s`;
+      cycleEl.textContent = `Cycle ${Math.min(cycleIndex, 5)} of 5`;
+    }
+
+    function toggleBreathingExercise() {
+      const btn = document.getElementById('breathToggleBtn');
+      if (breathInterval) {
+        clearInterval(breathInterval);
+        breathInterval = null;
+        if (btn) btn.textContent = 'Resume Breathing';
+        return;
+      }
+
+      if (breathElapsed >= 60) {
+        breathElapsed = 0;
+      }
+
+      renderBreathingStep();
+      if (btn) btn.textContent = 'Pause Breathing';
+
+      breathInterval = setInterval(() => {
+        breathElapsed += 1;
+        if (breathElapsed >= 60) {
+          clearInterval(breathInterval);
+          breathInterval = null;
+          const phaseEl = document.getElementById('breathPhaseText');
+          const timerEl = document.getElementById('breathTimerText');
+          const cycleEl = document.getElementById('breathCycleText');
+          const circleEl = document.getElementById('breathCircle');
+          if (phaseEl) phaseEl.textContent = 'Complete';
+          if (timerEl) timerEl.textContent = '0s';
+          if (cycleEl) cycleEl.textContent = '5 of 5 Cycles Done';
+          if (circleEl) circleEl.style.transform = 'scale(1)';
+          if (btn) btn.textContent = 'Start Again';
+          showToast('60-second grounding breath complete.');
+          return;
+        }
+        renderBreathingStep();
+      }, 1000);
+    }
+
+    function resetBreathingExercise() {
+      if (breathInterval) {
+        clearInterval(breathInterval);
+        breathInterval = null;
+      }
+      breathElapsed = 0;
+      const phaseEl = document.getElementById('breathPhaseText');
+      const timerEl = document.getElementById('breathTimerText');
+      const cycleEl = document.getElementById('breathCycleText');
+      const circleEl = document.getElementById('breathCircle');
+      const btn = document.getElementById('breathToggleBtn');
+      if (phaseEl) phaseEl.textContent = 'Ready';
+      if (timerEl) timerEl.textContent = '4s';
+      if (cycleEl) cycleEl.textContent = 'Cycle 1 of 5';
+      if (circleEl) circleEl.style.transform = 'scale(1)';
+      if (btn) btn.textContent = 'Start 60s Breathing';
+    }
+
+    // -----------------------------------------------------------------------
+    // AUTHENTICATION, REGISTRATION & FORGOT PASSWORD
+    // -----------------------------------------------------------------------
+    function resetLoginErrorState() {
+      document.getElementById('loginInvalidMessage').classList.add('hidden');
+      document.getElementById('loginEmailAsterisk').classList.add('hidden');
+      document.getElementById('loginPassAsterisk').classList.add('hidden');
+      document.getElementById('loginEmailFormatErr').classList.add('hidden');
+      document.getElementById('loginPassFormatErr').classList.add('hidden');
+      document.getElementById('loginLockBanner').classList.add('hidden');
+    }
+
+    async function handleSrsLogin(event) {
+      event.preventDefault();
+      resetLoginErrorState();
+
+      const email = document.getElementById('srsLoginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('srsLoginPassword').value;
+
+      if (!email || !email.includes('@')) {
+        document.getElementById('loginEmailAsterisk').classList.remove('hidden');
+        document.getElementById('loginEmailFormatErr').textContent = 'Please enter a valid registered email address.';
+        document.getElementById('loginEmailFormatErr').classList.remove('hidden');
+        document.getElementById('loginInvalidMessage').classList.remove('hidden');
+        return;
+      }
+
+      if (!password || password.length < 8) {
+        document.getElementById('loginPassAsterisk').classList.remove('hidden');
+        document.getElementById('loginPassFormatErr').textContent = 'Password must be at least 8 characters.';
+        document.getElementById('loginPassFormatErr').classList.remove('hidden');
+        document.getElementById('loginInvalidMessage').classList.remove('hidden');
+        return;
+      }
+
+      const now = Date.now();
+      if (db.lockedUntil[email] && db.lockedUntil[email] > now) {
+        const minsLeft = Math.ceil((db.lockedUntil[email] - now) / 60000);
+        document.getElementById('loginLockText').textContent = `Account locked after 4 failed attempts. Try again in ${minsLeft} minute(s) or reset via Forgot Password.`;
+        document.getElementById('loginLockBanner').classList.remove('hidden');
+        return;
+      }
+
+      let matched = db.users.find(u => u.email.toLowerCase() === email && u.password === password);
+      if (!matched) {
+        try {
+          const res = await fetch('api/login.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+          const data = await res.json();
+          if (data.success) matched = data.user;
+        } catch (e) {}
+      }
+      if (!matched) {
+        db.failedAttempts[email] = (db.failedAttempts[email] || 0) + 1;
+        if (db.failedAttempts[email] >= 4) {
+          db.lockedUntil[email] = now + 10 * 60 * 1000;
+          saveDb();
+          document.getElementById('loginLockText').textContent = 'Too many failed login attempts (4/4). Account locked for 10 minutes.';
+          document.getElementById('loginLockBanner').classList.remove('hidden');
+        } else {
+          saveDb();
+          document.getElementById('loginEmailAsterisk').classList.remove('hidden');
+          document.getElementById('loginPassAsterisk').classList.remove('hidden');
+          document.getElementById('loginInvalidMessage').classList.remove('hidden');
+        }
+        return;
+      }
+
+      db.failedAttempts[email] = 0;
+      delete db.lockedUntil[email];
+      saveDb();
+
+      currentUser = matched;
+      showToast(`Welcome back, ${currentUser.name}!`);
+      enterPortalForCurrentUser();
+    }
+
+    function resetRegisterErrorState() {
+      document.getElementById('regInvalidMessage').classList.add('hidden');
+      document.getElementById('regEmailAsterisk').classList.add('hidden');
+      document.getElementById('regPhoneAsterisk').classList.add('hidden');
+      document.getElementById('regIcAsterisk').classList.add('hidden');
+    }
+
+    function handleSrsRegister(event) {
+      event.preventDefault();
+      resetRegisterErrorState();
+
+      const name = document.getElementById('srsRegName').value.trim();
+      const email = document.getElementById('srsRegEmail').value.trim().toLowerCase();
+      const phone = document.getElementById('srsRegPhone').value.trim();
+      const ic = document.getElementById('srsRegIc').value.trim();
+      const password = document.getElementById('srsRegPassword').value;
+
+      let hasError = false;
+      if (!name || !email || !email.includes('@')) {
+        document.getElementById('regEmailAsterisk').classList.remove('hidden');
+        hasError = true;
+      }
+      if (!phone) {
+        document.getElementById('regPhoneAsterisk').classList.remove('hidden');
+        hasError = true;
+      }
+      if (!ic) {
+        document.getElementById('regIcAsterisk').classList.remove('hidden');
+        hasError = true;
+      }
+      if (!password || password.length < 8) {
+        hasError = true;
+      }
+
+      const emailTaken = db.users.some(u => u.email.toLowerCase() === email);
+      const icTaken = db.users.some(u => u.ic === ic);
+      if (emailTaken) {
+        document.getElementById('regEmailAsterisk').classList.remove('hidden');
+        hasError = true;
+      }
+      if (icTaken) {
+        document.getElementById('regIcAsterisk').classList.remove('hidden');
+        hasError = true;
+      }
+
+      if (hasError) {
+        document.getElementById('regInvalidMessage').classList.remove('hidden');
+        return;
+      }
+
+      const patientCount = db.users.filter(u => u.role === 'patient').length + 1;
+      const newId = `MRM-P${String(patientCount).padStart(3, '0')}`;
+
+      const newUser = {
+        id: newId,
+        name,
+        email,
+        password,
+        role: 'patient',
+        ic,
+        phone,
+        avatar: pendingRegAvatarDataUrl || '',
+        medicalNotes: 'Self-registered community member'
+      };
+
+      pendingRegAvatarDataUrl = '';
+      fetch('api/register.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, ic, phone, email, password })
+      }).then(r => r.json()).then(console.log);
+      db.users.push(newUser);
+      saveDb();
+
+      currentUser = newUser;
+      showToast(`Account created! Your Member ID is ${newId}.`);
+      enterPortalForCurrentUser();
+    }
+
+    function openForgotPasswordModal() {
+      document.getElementById('forgotPasswordModal').classList.remove('hidden');
+      const prefill = document.getElementById('srsLoginEmail').value.trim();
+      if (prefill) document.getElementById('fpEmailInput').value = prefill;
+    }
+
+    function closeForgotPasswordModal() {
+      document.getElementById('forgotPasswordModal').classList.add('hidden');
+    }
+
+    function handleForgotPasswordReset(event) {
+      event.preventDefault();
+      const email = document.getElementById('fpEmailInput').value.trim().toLowerCase();
+      const newPass = document.getElementById('fpNewPassInput').value;
+
+      const user = db.users.find(u => u.email.toLowerCase() === email);
+      if (!user) {
+        showToast('No account found with that email address.', 'error');
+        return;
+      }
+
+      user.password = newPass;
+      db.failedAttempts[email] = 0;
+      delete db.lockedUntil[email];
+      saveDb();
+
+      closeForgotPasswordModal();
+      resetLoginErrorState();
+      showToast('Password updated and account unlocked! You may now log in.');
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      showToast('You have been logged out.');
+      navigateTo('landing');
+    }
+
+    // -----------------------------------------------------------------------
+    // PORTAL NAVIGATION & SIDEBAR
+    // -----------------------------------------------------------------------
+    function enterPortalForCurrentUser() {
+      if (!currentUser) {
+        navigateTo('login');
+        return;
+      }
+
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-portal').classList.remove('hidden');
+
+      document.getElementById('sidebarUserName').textContent = currentUser.name;
+      document.getElementById('sidebarUserRole').textContent =
+        currentUser.role === 'staff' ? `Staff • ${currentUser.id}` : `Participant • ${currentUser.id}`;
+
+      syncUserAvatarImages();
+      buildSidebarForRole();
+      openRoleDashboard();
+    }
+
+    function buildSidebarForRole() {
+      const container = document.getElementById('sidebarRoleModules');
+      if (!container || !currentUser) return;
+
+      const staffLinks = [
+        { id: 'create-program', label: 'Create Program' },
+        { id: 'track-attendance', label: 'Attendance' },
+        { id: 'track-feedback', label: 'Feedback Review' },
+        { id: 'generate-report', label: 'Reports' },
+        { id: 'payment-management', label: 'Payments' },
+        { id: 'manage-records', label: 'Member Records' }
+      ];
+
+      const patientLinks = [
+        { id: 'join-program', label: 'Join Program' },
+        { id: 'donation', label: 'Donate', isDonation: true },
+        { id: 'program-feedback', label: 'My Feedback' }
+      ];
+
+      const items = currentUser.role === 'staff' ? staffLinks : patientLinks;
+      container.innerHTML = items.map(item => `
+        <button
+          type="button"
+          onclick="${item.isDonation ? "openDonationView('portal')" : `openSubpage('${item.id}')`}"
+          class="w-full flex items-center gap-3.5 px-3.5 py-2 rounded-xl text-left text-xs sm:text-sm font-medium text-white/90 hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#c8e450] flex-shrink-0"></span>
+          <span class="sidebar-label">${escapeHtml(item.label)}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleSidebarCollapse() {
+      const sidebar = document.getElementById('portalSidebar');
+      sidebarCollapsed = !sidebarCollapsed;
+      if (sidebarCollapsed) {
+        sidebar.classList.remove('md:w-64');
+        sidebar.classList.add('md:w-20');
+        sidebar.querySelectorAll('.sidebar-label').forEach(el => el.classList.add('md:hidden'));
+      } else {
+        sidebar.classList.remove('md:w-20');
+        sidebar.classList.add('md:w-64');
+        sidebar.querySelectorAll('.sidebar-label').forEach(el => el.classList.remove('md:hidden'));
+      }
+    }
+
+    function openRoleDashboard() {
+      if (!currentUser) {
+        navigateTo('login');
+        return;
+      }
+      if (currentUser.role === 'staff') {
+        openSubpage('staff-dashboard');
+      } else {
+        openSubpage('patient-dashboard');
+      }
+    }
+
+    function openSubpage(subpageId) {
+      document.querySelectorAll('.portal-subpage').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`subpage-${subpageId}`);
+      if (target) target.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (subpageId === 'staff-dashboard') populateStaffDashboard();
+      if (subpageId === 'patient-dashboard') populatePatientDashboard();
+      if (subpageId === 'create-program') populateCreateProgramForm();
+      if (subpageId === 'track-attendance') populateAttendancePage();
+      if (subpageId === 'track-feedback') populateAdminFeedbackPage();
+      if (subpageId === 'generate-report') populateReportPage();
+      if (subpageId === 'join-program') populateJoinProgramPage();
+      if (subpageId === 'program-feedback') populatePatientFeedbackPage();
+      if (subpageId === 'payment-management') populatePaymentManagementPage();
+      if (subpageId === 'manage-records') renderRecordsTable();
+    }
+
+    function openDonationView(context) {
+      donationReturnContext = context || 'landing';
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-portal').classList.remove('hidden');
+      document.querySelectorAll('.portal-subpage').forEach(el => el.classList.add('hidden'));
+      document.getElementById('subpage-donation').classList.remove('hidden');
+
+      if (currentUser) {
+        document.getElementById('donEntryName').value = currentUser.name;
+        document.getElementById('donEntryContact').value = `${currentUser.email} / ${currentUser.phone}`;
+      }
+      renderRecentDonationsTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnFromDonation() {
+      if (donationReturnContext === 'portal' && currentUser) {
+        openRoleDashboard();
+      } else {
+        navigateTo('landing');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // STAFF & USER DASHBOARD POPULATION
+    // -----------------------------------------------------------------------
+    function populateStaffDashboard() {
+      if (!currentUser) return;
+      syncUserAvatarImages();
+      document.getElementById('staffWelcomeHeading').textContent = `WELCOME BACK, ${currentUser.name.toUpperCase()}`;
+      document.getElementById('staffIdBadge').textContent = `Staff Page • ${currentUser.id}`;
+      document.getElementById('staffCardName').textContent = `:${currentUser.name}`;
+      document.getElementById('staffCardIc').textContent = `:${currentUser.ic}`;
+      document.getElementById('staffCardPhone').textContent = `:${currentUser.phone}`;
+      document.getElementById('staffCardEmail').textContent = `:${currentUser.email}`;
+
+      const totalProgs = db.programs.length;
+      const attendedCount = db.registrations.filter(r => r.attendance === 'Attended').length;
+      const avgAtt = db.registrations.length ? Math.round((attendedCount / db.registrations.length) * 100) : 0;
+      const rated = db.registrations.filter(r => r.feedbackReceived && r.rating > 0);
+      const avgRating = rated.length
+        ? (rated.reduce((sum, r) => sum + Number(r.rating), 0) / rated.length).toFixed(1)
+        : '4.8';
+
+      document.getElementById('adminMetricPrograms').textContent = `${totalProgs} Total`;
+      document.getElementById('adminMetricAttendance').textContent = `${avgAtt}%`;
+      document.getElementById('adminMetricRating').textContent = `${avgRating}/5.0 (Excellent)`;
+    }
+
+    function populatePatientDashboard() {
+      if (!currentUser) return;
+      syncUserAvatarImages();
+      document.getElementById('patientWelcomeHeading').textContent = `WELCOME BACK, ${currentUser.name.toUpperCase()}`;
+      document.getElementById('patientIdBadge').textContent = `User Page • ${currentUser.id}`;
+      document.getElementById('patientCardName').textContent = `:${currentUser.name}`;
+      document.getElementById('patientCardIc').textContent = `:${currentUser.ic}`;
+      document.getElementById('patientCardPhone').textContent = `:${currentUser.phone}`;
+      document.getElementById('patientCardEmail').textContent = `:${currentUser.email}`;
+
+      const myRegs = db.registrations.filter(r => r.patientId === currentUser.id);
+      const attended = myRegs.filter(r => r.attendance === 'Attended').length;
+      const rated = myRegs.filter(r => r.feedbackReceived && r.rating > 0);
+      const avgRating = rated.length
+        ? (rated.reduce((sum, r) => sum + Number(r.rating), 0) / rated.length).toFixed(1)
+        : '4.8';
+
+      document.getElementById('patientMetricAttended').textContent = `${attended} Total`;
+      document.getElementById('patientMetricRating').textContent = `${avgRating}/5.0 (Excellent)`;
+    }
+
+    // -----------------------------------------------------------------------
+    // STAFF MODULE 1: CREATE NEW PROGRAM
+    // -----------------------------------------------------------------------
+    function populateCreateProgramForm() {
+      const staffSelect = document.getElementById('progStaffSelect');
+      const staffList = db.users.filter(u => u.role === 'staff');
+      staffSelect.innerHTML = staffList.map(s => `<option value="${escapeHtml(s.name)} (${escapeHtml(s.id)})">${escapeHtml(s.name)} (${escapeHtml(s.id)})</option>`).join('');
+      setProgramFormat('Physical');
+    }
+
+    function setProgramFormat(format) {
+      currentProgramFormat = format;
+      const btnOnline = document.getElementById('btnFormatOnline');
+      const btnPhysical = document.getElementById('btnFormatPhysical');
+      const physFields = document.getElementById('physicalProgramFields');
+      const onlineFields = document.getElementById('onlineProgramFields');
+
+      if (format === 'Online') {
+        btnOnline.className = 'p-4 rounded-2xl border-2 border-[#186342] bg-[#186342] text-white text-center transition-all cursor-pointer';
+        btnPhysical.className = 'p-4 rounded-2xl border-2 border-gray-400 bg-white text-gray-800 text-center transition-all cursor-pointer';
+        physFields.classList.add('hidden');
+        onlineFields.classList.remove('hidden');
+      } else {
+        btnPhysical.className = 'p-4 rounded-2xl border-2 border-[#186342] bg-[#186342] text-white text-center transition-all cursor-pointer';
+        btnOnline.className = 'p-4 rounded-2xl border-2 border-gray-400 bg-white text-gray-800 text-center transition-all cursor-pointer';
+        onlineFields.classList.add('hidden');
+        physFields.classList.remove('hidden');
+      }
+    }
+
+    function handleCreateProgram(event) {
+      event.preventDefault();
+      const newProg = {
+        id: `PRG-${String(db.programs.length + 1).padStart(3, '0')}`,
+        name: document.getElementById('progNameInput').value.trim(),
+        staffInCharge: document.getElementById('progStaffSelect').value,
+        description: document.getElementById('progDescInput').value.trim(),
+        date: document.getElementById('progDateInput').value,
+        time: document.getElementById('progTimeInput').value,
+        format: currentProgramFormat,
+        venue: document.getElementById('progVenueInput').value.trim() || 'MaRMA Community Hall',
+        capacity: Number(document.getElementById('progCapacityInput').value) || 40,
+        facilities: document.getElementById('progFacilitiesInput').value.trim() || 'Standard Accessibility',
+        platform: document.getElementById('progPlatformInput').value.trim() || 'Google Meet',
+        url: document.getElementById('progUrlInput').value.trim() || 'https://meet.google.com/marma',
+        meetingId: document.getElementById('progMeetingIdInput').value.trim() || 'MRM-LIVE',
+        fee: parseFloat(document.getElementById('progFeeInput').value) || 0
+      };
+      fetch('api/create_program.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newProg)
+      }).then(r => r.json()).then(console.log);
+
+      db.programs.unshift(newProg);
+      saveDb();
+      event.target.reset();
+      showToast(`Program "${newProg.name}" published (${newProg.id})!`);
+      openRoleDashboard();
+    }
+
+    // -----------------------------------------------------------------------
+    // STAFF MODULE 2: TRACK ATTENDANCE (Scrollable 20+ List + Search)
+    // -----------------------------------------------------------------------
+    function populateAttendancePage() {
+      const sel = document.getElementById('attendanceProgramSelect');
+      sel.innerHTML = db.programs.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.date)})</option>`).join('');
+      renderAttendanceList();
+    }
+
+    function renderAttendanceList() {
+      const progId = document.getElementById('attendanceProgramSelect').value;
+      const query = (document.getElementById('attendanceSearchInput')?.value || '').trim().toLowerCase();
+      const listEl = document.getElementById('attendanceParticipantsList');
+      const badgeEl = document.getElementById('attendanceCountBadge');
+
+      const allRegs = db.registrations.filter(r => r.programId === progId);
+      const filtered = query
+        ? allRegs.filter(r => r.patientName.toLowerCase().includes(query) || r.patientId.toLowerCase().includes(query))
+        : allRegs;
+
+      if (badgeEl) {
+        badgeEl.textContent = `${filtered.length} Participant${filtered.length === 1 ? '' : 's'}`;
+      }
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<p class="py-8 text-center text-xs text-gray-500">No participants registered for this selection yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(reg => {
+        const initials = reg.patientName.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase();
+        const statuses = ['Attended', 'Absent', 'Excused'];
+        return `
+          <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 items-center gap-3">
+            <div class="sm:col-span-5 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-[#eef4f0] text-[#186342] font-bold text-xs flex items-center justify-center flex-shrink-0">
+                ${escapeHtml(initials)}
+              </div>
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-gray-900">${escapeHtml(reg.patientName)}</p>
+                <p class="text-[11px] text-gray-500">${escapeHtml(reg.patientId)}</p>
+              </div>
+            </div>
+            <div class="sm:col-span-7 flex flex-wrap gap-2">
+              ${statuses.map(st => {
+                const active = reg.attendance === st;
+                return `
+                  <button
+                    type="button"
+                    onclick="setSingleAttendance('${escapeHtml(reg.id)}', '${st}')"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      active
+                        ? 'bg-[#186342] text-white border border-[#186342]'
+                        : 'bg-white text-gray-700 border border-gray-300 hover:border-[#186342]'
+                    }"
+                  >
+                    ${st}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setSingleAttendance(regId, status) {
+      const reg = db.registrations.find(r => r.id === regId);
+      if (reg) {
+        reg.attendance = status;
+        renderAttendanceList();
+      }
+    }
+
+    function clearAttendanceSelection() {
+      const progId = document.getElementById('attendanceProgramSelect').value;
+      db.registrations.filter(r => r.programId === progId).forEach(r => {
+        r.attendance = 'Excused';
+      });
+      renderAttendanceList();
+      showToast('Attendance selection reset.');
+    }
+
+    function saveAttendanceRecords() {
+
+      const progId = document.getElementById('attendanceProgramSelect').value;
+      const prog = db.programs.find(p => p.id === progId);
+      const records = db.registrations
+        .filter(r => r.programId === progId)
+        .map(r => ({
+          email: (db.users.find(u => u.id === r.patientId) || {}).email,
+          attendance: r.attendance
+        }));
+      fetch('api/update_attendance.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ programName: prog.name, programDate: prog.date, records })
+      }).then(r => r.json()).then(console.log);
+
+      saveDb();
+      showToast('All participant attendance records saved & confirmed!');
+    }
+
+    // -----------------------------------------------------------------------
+    // STAFF MODULE 3: TRACK FEEDBACK EVALUATION
+    // -----------------------------------------------------------------------
+    function populateAdminFeedbackPage() {
+      const progSel = document.getElementById('adminFbProgramSelect');
+      progSel.innerHTML = db.programs.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.date)})</option>`).join('');
+      populateAdminFbParticipants();
+    }
+
+    function populateAdminFbParticipants() {
+      const progId = document.getElementById('adminFbProgramSelect').value;
+      const partSel = document.getElementById('adminFbParticipantSelect');
+      const regs = db.registrations.filter(r => r.programId === progId);
+
+      if (!regs.length) {
+        partSel.innerHTML = `<option value="">No participants found</option>`;
+        return;
+      }
+
+      partSel.innerHTML = regs.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.patientName)} (${escapeHtml(r.patientId)})</option>`).join('');
+      loadSelectedParticipantFeedback();
+    }
+
+    function loadSelectedParticipantFeedback() {
+      const regId = document.getElementById('adminFbParticipantSelect').value;
+      const reg = db.registrations.find(r => r.id === regId);
+      if (!reg) return;
+
+      setAdminFbStatus(Boolean(reg.feedbackReceived));
+      adminFbSelectedRating = reg.rating > 0 ? Number(reg.rating) : 4.5;
+      document.getElementById('adminFbCommentInput').value = reg.comment || '';
+      document.getElementById('fbCharCount').textContent = `${(reg.comment || '').length}/500`;
+      renderAdminFbStars();
+    }
+
+    function setAdminFbStatus(received) {
+      adminFbHasFeedback = received;
+      const yesBtn = document.getElementById('fbStatusYesBtn');
+      const noBtn = document.getElementById('fbStatusNoBtn');
+      const section = document.getElementById('adminFbRatingSection');
+
+      if (received) {
+        yesBtn.className = 'py-2.5 px-4 rounded-xl border-2 border-[#186342] bg-[#e3eee7] text-[#186342] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer';
+        noBtn.className = 'py-2.5 px-4 rounded-xl border border-gray-300 bg-white text-gray-600 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer';
+        section.classList.remove('opacity-40', 'pointer-events-none');
+      } else {
+        noBtn.className = 'py-2.5 px-4 rounded-xl border-2 border-[#186342] bg-[#e3eee7] text-[#186342] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer';
+        yesBtn.className = 'py-2.5 px-4 rounded-xl border border-gray-300 bg-white text-gray-600 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer';
+        section.classList.add('opacity-40', 'pointer-events-none');
+      }
+    }
+
+    function renderAdminFbStars() {
+      const container = document.getElementById('adminFbStars');
+      const badge = document.getElementById('adminFbRatingBadge');
+      if (!container || !badge) return;
+
+      container.innerHTML = [1, 2, 3, 4, 5].map(val => `
+        <button type="button" onclick="setAdminFbRating(${val})" class="cursor-pointer ${val <= Math.round(adminFbSelectedRating) ? 'text-amber-400' : 'text-gray-300'}">
+          &#9733;
+        </button>
+      `).join('');
+      badge.textContent = `${adminFbSelectedRating.toFixed(1)} / 5.0`;
+    }
+
+    function setAdminFbRating(val) {
+      adminFbSelectedRating = val;
+      renderAdminFbStars();
+    }
+
+    function saveAdminFeedback(event) {
+      event.preventDefault();
+      const regId = document.getElementById('adminFbParticipantSelect').value;
+      const reg = db.registrations.find(r => r.id === regId);
+      if (!reg) return;
+
+      reg.feedbackReceived = adminFbHasFeedback;
+      if (adminFbHasFeedback) {
+        reg.rating = adminFbSelectedRating;
+        reg.comment = document.getElementById('adminFbCommentInput').value.trim();
+        reg.feedbackDate = new Date().toISOString().split('T')[0];
+      
+      const fbProg = db.programs.find(p => p.id === reg.programId);
+      fetch('api/save_feedback.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: (db.users.find(u => u.id === reg.patientId) || {}).email,
+          programName: fbProg.name,
+          programDate: fbProg.date,
+          rating: reg.rating,
+          comment: reg.comment
+        })
+      }).then(r => r.json()).then(console.log);
+
+      } else {
+        reg.rating = 0;
+        reg.comment = '';
+      }
+
+      saveDb();
+      showToast('Feedback evaluation saved!');
+    }
+
+    // -----------------------------------------------------------------------
+    // STAFF MODULE 4: REPORT GENERATION & CSV EXPORT
+    // -----------------------------------------------------------------------
+    function populateReportPage() {
+      const sel = document.getElementById('reportProgramSelect');
+      sel.innerHTML = db.programs.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.date)})</option>`).join('');
+      renderProgramReport();
+    }
+
+    function renderProgramReport() {
+      const progId = document.getElementById('reportProgramSelect').value;
+      const regs = db.registrations.filter(r => r.programId === progId);
+      const total = regs.length;
+      const attended = regs.filter(r => r.attendance === 'Attended').length;
+      const attRate = total ? ((attended / total) * 100).toFixed(1) : '0.0';
+
+      const rated = regs.filter(r => r.feedbackReceived && r.rating > 0);
+      const avgRating = rated.length
+        ? (rated.reduce((sum, r) => sum + Number(r.rating), 0) / rated.length).toFixed(1)
+        : '0.0';
+      const fbRate = total ? ((rated.length / total) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('repAttendanceRate').textContent = `${attRate}%`;
+      document.getElementById('repAttendanceSub').textContent = `\u2713 Calculated from ${total} registered`;
+      document.getElementById('repAvgRating').textContent = `${avgRating} / 5.0`;
+      document.getElementById('repRatingSub').textContent = `\u2605\u2605\u2605\u2605\u2605 (${rated.length} review${rated.length === 1 ? '' : 's'})`;
+      document.getElementById('repFbResponse').textContent = `${fbRate}%`;
+      document.getElementById('repFbSub').textContent = `${rated.length} of ${total} participants submitted`;
+
+      const tbody = document.getElementById('reportDetailsTableBody');
+      tbody.innerHTML = regs.map(r => `
+        <tr>
+          <td class="py-3">
+            <p class="font-bold text-gray-900">${escapeHtml(r.patientName)}</p>
+            <p class="text-[11px] text-gray-400">${escapeHtml(r.patientId)}</p>
+          </td>
+          <td class="py-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${
+              r.attendance === 'Attended' ? 'bg-[#186342] text-white' : 'bg-red-100 text-red-700'
+            }">${escapeHtml(r.attendance)}</span>
+          </td>
+          <td class="py-3 font-bold text-gray-800">
+            ${r.feedbackReceived && r.rating > 0 ? `${Number(r.rating).toFixed(1)} &#9733;` : 'N/A'}
+          </td>
+          <td class="py-3 italic text-gray-600">
+            ${r.feedbackReceived && r.comment ? `"${escapeHtml(r.comment)}"` : 'No feedback provided'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function exportProgramReportCsv() {
+      const progId = document.getElementById('reportProgramSelect').value;
+      const prog = db.programs.find(p => p.id === progId);
+      const regs = db.registrations.filter(r => r.programId === progId);
+
+      const rows = [
+        ['Program', 'Patient ID', 'Patient Name', 'Attendance', 'Rating', 'Feedback'],
+        ...regs.map(r => [
+          prog ? prog.name : progId,
+          r.patientId,
+          r.patientName,
+          r.attendance,
+          r.rating || 'N/A',
+          (r.comment || '').replace(/"/g, '""')
+        ])
+      ];
+
+      const csv = rows.map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MaRMA_Report_${progId}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV summary exported!');
+    }
+
+    // -----------------------------------------------------------------------
+    // USER MODULE 1: JOIN PROGRAM (With Duplicate Payment Guard)
+    // -----------------------------------------------------------------------
+    function populateJoinProgramPage() {
+      if (!currentUser) return;
+      const sel = document.getElementById('joinProgramSelect');
+      sel.innerHTML = db.programs.map(p => `
+        <option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (RM ${Number(p.fee).toFixed(2)})</option>
+      `).join('');
+
+      document.getElementById('joinPatientName').value = currentUser.name;
+      document.getElementById('joinPatientId').value = currentUser.id;
+      document.getElementById('joinContact').value = currentUser.phone;
+      updateJoinProgramFee();
+    }
+
+    function updateJoinProgramFee() {
+      const progId = document.getElementById('joinProgramSelect').value;
+      const prog = db.programs.find(p => p.id === progId);
+      if (!prog) return;
+
+      document.getElementById('joinFeeDisplay').textContent = `RM ${Number(prog.fee).toFixed(2)}`;
+      const alreadyPaid = db.registrations.some(
+        r => r.programId === progId && r.patientId === currentUser.id
+      );
+      const alertBox = document.getElementById('duplicateRegistrationAlert');
+      if (alreadyPaid) {
+        alertBox.classList.remove('hidden');
+      } else {
+        alertBox.classList.add('hidden');
+      }
+    }
+
+    function handlePatientJoinProgram(event) {
+      event.preventDefault();
+      const progId = document.getElementById('joinProgramSelect').value;
+      const prog = db.programs.find(p => p.id === progId);
+      if (!prog || !currentUser) return;
+
+      const alreadyPaid = db.registrations.some(
+        r => r.programId === progId && r.patientId === currentUser.id
+      );
+      if (alreadyPaid) {
+        showToast('You have already registered and paid for this program.', 'error');
+        return;
+      }
+
+      const fee = Number(prog.fee);
+      const newReg = {
+        id: `REG-${String(db.registrations.length + 1).padStart(3, '0')}`,
+        programId: prog.id,
+        patientId: currentUser.id,
+        patientName: document.getElementById('joinPatientName').value.trim(),
+        caregiver: document.getElementById('joinCaregiver').value.trim(),
+        contact: document.getElementById('joinContact').value.trim(),
+        mode: document.getElementById('joinMode').value,
+        attendance: 'Attended',
+        feePaid: fee,
+        paymentMethod: fee === 0 ? 'Waived' : document.getElementById('joinPaymentMethod').value,
+        paymentStatus: fee === 0 ? 'Free / Waived' : 'Paid',
+        date: prog.date,
+        feedbackReceived: false,
+        rating: 0,
+        comment: '',
+        feedbackDate: ''
+      };
+
+      fetch('api/join_program.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: currentUser.email,
+          programName: prog.name,
+          programDate: prog.date,
+          fee: fee,
+          paymentMethod: newReg.paymentMethod
+        })
+      }).then(r => r.json()).then(console.log);
+
+      db.registrations.push(newReg);
+      saveDb();
+      showToast(`Registered for "${prog.name}"!`);
+      openRoleDashboard();
+    }
+
+    // -----------------------------------------------------------------------
+    // DONATION MODULE
+    // -----------------------------------------------------------------------
+    function selectDonationTier(amount, btnEl) {
+      document.querySelectorAll('.don-tier-btn').forEach(b => {
+        b.className = 'don-tier-btn py-2.5 rounded-xl border border-gray-400 text-xs font-bold hover:border-[#186342] cursor-pointer';
+      });
+      btnEl.className = 'don-tier-btn py-2.5 rounded-xl border-2 border-[#186342] bg-[#186342] text-white text-xs font-bold cursor-pointer';
+
+      const amtInput = document.getElementById('donEntryAmount');
+      if (amount === 'custom') {
+        amtInput.value = '';
+        amtInput.focus();
+      } else {
+        amtInput.value = amount;
+      }
+    }
+
+    function handleRecordDonation(event) {
+      event.preventDefault();
+      const amount = parseFloat(document.getElementById('donEntryAmount').value);
+      if (!amount || amount <= 0) {
+        showToast('Please enter a valid donation amount.', 'error');
+        return;
+      }
+
+      const wantsTax = document.getElementById('donEntryTaxReceipt').checked;
+      const taxCode = `Issued (TAX-${Math.floor(1000 + Math.random() * 9000)})`;
+
+      db.donations.unshift({
+        id: `DON-${String(db.donations.length + 1).padStart(3, '0')}`,
+        donorName: document.getElementById('donEntryName').value.trim(),
+        contact: document.getElementById('donEntryContact').value.trim(),
+        donorType: document.getElementById('donEntryType').value,
+        amount,
+        method: document.getElementById('donEntryMethod').value,
+        date: new Date().toISOString().split('T')[0],
+        taxReceipt: wantsTax ? taxCode : 'Not Required'
+      });
+
+      saveDb();
+      renderRecentDonationsTable();
+      showToast(`Thank you! RM ${amount.toFixed(2)} donation recorded.`);
+    }
+
+    function renderRecentDonationsTable() {
+      const tbody = document.getElementById('recentDonationsTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = db.donations.map(d => `
+        <tr>
+          <td class="py-3">
+            <p class="font-bold text-gray-900">${escapeHtml(d.donorName)}</p>
+            <p class="text-[11px] text-gray-400">${escapeHtml(d.donorType)}</p>
+          </td>
+          <td class="py-3 font-extrabold text-[#186342]">RM ${Number(d.amount).toFixed(2)}</td>
+          <td class="py-3 text-gray-700">${escapeHtml(d.method)}</td>
+          <td class="py-3 text-gray-600">${escapeHtml(d.date)}</td>
+          <td class="py-3">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold ${
+              d.taxReceipt.startsWith('Issued') ? 'bg-[#e3eee7] text-[#186342]' : 'bg-gray-100 text-gray-600'
+            }">${escapeHtml(d.taxReceipt)}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // USER MODULE 2: PROGRAM FEEDBACK & HISTORY
+    // -----------------------------------------------------------------------
+    function populatePatientFeedbackPage() {
+      if (!currentUser) return;
+      const myRegs = db.registrations.filter(r => r.patientId === currentUser.id);
+      const sel = document.getElementById('patientAttendedProgramSelect');
+
+      document.getElementById('patientHistoryTableHeading').textContent = `${currentUser.name.toUpperCase()}'S ATTENDANCE & FEEDBACK HISTORY`;
+      document.getElementById('patientFbEditorTitle').textContent = `UPDATE FEEDBACK FOR ${currentUser.name.toUpperCase()} (${currentUser.id})`;
+
+      if (!myRegs.length) {
+        sel.innerHTML = `<option value="">No attended programs yet</option>`;
+        renderPatientHistoryTable([]);
+        return;
+      }
+
+      sel.innerHTML = myRegs.map(r => {
+        const prog = db.programs.find(p => p.id === r.programId);
+        return `<option value="${escapeHtml(r.id)}">${escapeHtml(prog ? prog.name : r.programId)} (Date: ${escapeHtml(r.date)} • Fee: RM ${Number(r.feePaid).toFixed(2)})</option>`;
+      }).join('');
+
+      loadPatientFeedbackEditor();
+      renderPatientHistoryTable(myRegs);
+    }
+
+    function loadPatientFeedbackEditor() {
+      const regId = document.getElementById('patientAttendedProgramSelect').value;
+      const reg = db.registrations.find(r => r.id === regId);
+      if (!reg) return;
+
+      const prog = db.programs.find(p => p.id === reg.programId);
+      document.getElementById('patientFbProgramTitle').textContent = prog ? prog.name : reg.programId;
+      document.getElementById('patientFbProgramMeta').textContent = `Attended Date: ${reg.date} • Fee Paid: RM ${Number(reg.feePaid).toFixed(2)} • Mode: ${reg.mode}`;
+      document.getElementById('patientFbRatingSelect').value = (reg.rating > 0 ? Number(reg.rating) : 4.5).toFixed(1);
+      document.getElementById('patientFbDateInput').value = reg.feedbackDate || new Date().toISOString().split('T')[0];
+      document.getElementById('patientFbCommentTextarea').value = reg.comment || '';
+    }
+
+    function savePatientUpdatedFeedback(event) {
+      event.preventDefault();
+      const regId = document.getElementById('patientAttendedProgramSelect').value;
+      const reg = db.registrations.find(r => r.id === regId);
+      if (!reg) return;
+
+      reg.feedbackReceived = true;
+      reg.rating = parseFloat(document.getElementById('patientFbRatingSelect').value);
+      reg.comment = document.getElementById('patientFbCommentTextarea').value.trim();
+      reg.feedbackDate = new Date().toISOString().split('T')[0];
+      
+      const fbProg = db.programs.find(p => p.id === reg.programId);
+      fetch('api/save_feedback.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: currentUser.email,
+          programName: fbProg.name,
+          programDate: fbProg.date,
+          rating: reg.rating,
+          comment: reg.comment
+        })
+      }).then(r => r.json()).then(console.log);
+
+      saveDb();
+      const myRegs = db.registrations.filter(r => r.patientId === reg.patientId);
+      renderPatientHistoryTable(myRegs);
+      showToast('Your program feedback has been updated!');
+    }
+
+    function renderPatientHistoryTable(myRegs) {
+      const tbody = document.getElementById('patientHistoryTableBody');
+      const badge = document.getElementById('patientHistoryCountBadge');
+      if (badge) {
+        badge.textContent = `${myRegs.length} Completed Program${myRegs.length === 1 ? '' : 's'}`;
+      }
+      if (!tbody) return;
+
+      tbody.innerHTML = myRegs.map(r => {
+        const prog = db.programs.find(p => p.id === r.programId);
+        return `
+          <tr>
+            <td class="py-3">
+              <p class="font-bold text-gray-900">${escapeHtml(prog ? prog.name : r.programId)}</p>
+              <p class="text-[11px] text-gray-400">${escapeHtml(r.patientId)} • ${escapeHtml(r.mode)}</p>
+            </td>
+            <td class="py-3 text-gray-700">${escapeHtml(r.date)}</td>
+            <td class="py-3 font-bold ${Number(r.feePaid) === 0 ? 'text-blue-600' : 'text-gray-900'}">
+              ${Number(r.feePaid) === 0 ? 'RM 0.00 (Free)' : `RM ${Number(r.feePaid).toFixed(2)}`}
+            </td>
+            <td class="py-3 font-bold text-amber-500">
+              ${r.feedbackReceived && r.rating > 0 ? `${Number(r.rating).toFixed(1)} &#9733;` : '<span class="text-gray-400">Pending</span>'}
+            </td>
+            <td class="py-3">
+              <span class="px-3 py-1 rounded-full bg-[#1b5e42] text-white text-[11px] font-bold">${escapeHtml(r.attendance)}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // STAFF MODULE 5: PAYMENT MANAGEMENT (Record, Check Status, Report)
+    // -----------------------------------------------------------------------
+    function populatePaymentManagementPage() {
+      const patients = db.users.filter(u => u.role === 'patient');
+      document.getElementById('payPatientSelect').innerHTML = patients.map(p => `
+        <option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.id)})</option>
+      `).join('');
+
+      document.getElementById('payProgramSelect').innerHTML = db.programs.map(p => `
+        <option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (RM ${Number(p.fee).toFixed(0)})</option>
+      `).join('');
+
+      document.getElementById('payDateInput').value = new Date().toISOString().split('T')[0];
+      if (currentUser) {
+        document.getElementById('payStaffIdInput').value = `${currentUser.id} (Staff)`;
+      }
+      updatePaymentRecordRate();
+      switchPaymentTab('record');
+    }
+
+    function updatePaymentRecordRate() {
+      const progId = document.getElementById('payProgramSelect').value;
+      const prog = db.programs.find(p => p.id === progId);
+      const fee = prog ? Number(prog.fee) : 0;
+      document.getElementById('payFixedRateDisplay').textContent = `RM ${fee.toFixed(2)}`;
+      if (fee === 0) {
+        document.getElementById('payMethodSelect').value = 'Waived';
+      }
+    }
+
+    function switchPaymentTab(tab) {
+      const views = {
+        record: document.getElementById('paymentTabRecordView'),
+        status: document.getElementById('paymentTabStatusView'),
+        report: document.getElementById('paymentTabReportView')
+      };
+      const btns = {
+        record: document.getElementById('payTabRecord'),
+        status: document.getElementById('payTabStatus'),
+        report: document.getElementById('payTabReport')
+      };
+
+      Object.keys(views).forEach(k => {
+        if (k === tab) {
+          views[k].classList.remove('hidden');
+          btns[k].className = 'px-4 py-2 rounded-xl bg-[#186342] text-white text-xs font-bold leading-tight text-center cursor-pointer';
+        } else {
+          views[k].classList.add('hidden');
+          btns[k].className = 'px-4 py-2 rounded-xl border-2 border-[#186342] bg-white text-[#186342] text-xs font-bold leading-tight text-center cursor-pointer';
+        }
+      });
+
+      if (tab === 'status') renderPaymentStatusTable();
+      if (tab === 'report') renderPaymentSummaryReport();
+    }
+
+    function handleRecordParticipantPayment(event) {
+      event.preventDefault();
+      const patientId = document.getElementById('payPatientSelect').value;
+      const progId = document.getElementById('payProgramSelect').value;
+      const patient = db.users.find(u => u.id === patientId);
+      const prog = db.programs.find(p => p.id === progId);
+      if (!patient || !prog) return;
+
+      const fee = Number(prog.fee);
+      const method = document.getElementById('payMethodSelect').value;
+      const date = document.getElementById('payDateInput').value;
+      const status = fee === 0 || method === 'Waived' ? 'Free / Waived' : 'Paid';
+
+      fetch('api/record_payment.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          patientEmail: patient.email,
+          staffEmail: currentUser.email,
+          programName: prog.name,
+          programDate: prog.date,
+          fee, method, date, status
+        })
+      }).then(r => r.json()).then(console.log);
+
+      const existing = db.registrations.find(r => r.patientId === patientId && r.programId === progId);
+      if (existing) {
+        existing.feePaid = fee;
+        existing.paymentMethod = method;
+        existing.paymentStatus = status;
+        existing.date = date;
+      } else {
+        db.registrations.push({
+          id: `REG-${String(db.registrations.length + 1).padStart(3, '0')}`,
+          programId: prog.id,
+          patientId: patient.id,
+          patientName: patient.name,
+          caregiver: '',
+          contact: patient.phone,
+          mode: prog.format === 'Online' ? 'Online' : 'In-Person',
+          attendance: 'Attended',
+          feePaid: fee,
+          paymentMethod: method,
+          paymentStatus: status,
+          date,
+          feedbackReceived: false,
+          rating: 0,
+          comment: '',
+          feedbackDate: ''
+        });
+      }
+
+      saveDb();
+      showToast(`Payment recorded for ${patient.name} (${status}).`);
+      switchPaymentTab('status');
+    }
+
+    function renderPaymentStatusTable() {
+      const q = (document.getElementById('paySearchInput').value || '').trim().toLowerCase();
+      const filter = document.getElementById('payStatusFilter').value;
+      const tbody = document.getElementById('paymentStatusTableBody');
+
+      const filtered = db.registrations.filter(r => {
+        const prog = db.programs.find(p => p.id === r.programId);
+        const progName = prog ? prog.name : r.programId;
+        const matchesQuery =
+          !q ||
+          r.patientName.toLowerCase().includes(q) ||
+          r.patientId.toLowerCase().includes(q) ||
+          progName.toLowerCase().includes(q);
+        const matchesStatus = filter === 'ALL' || r.paymentStatus === filter;
+        return matchesQuery && matchesStatus;
+      });
+
+      tbody.innerHTML = filtered.map(r => {
+        const prog = db.programs.find(p => p.id === r.programId);
+        const isPaid = r.paymentStatus === 'Paid';
+        return `
+          <tr>
+            <td class="py-3 px-3 font-bold text-gray-900">${escapeHtml(r.patientName)} (${escapeHtml(r.patientId)})</td>
+            <td class="py-3 px-3 text-gray-700">${escapeHtml(prog ? prog.name : r.programId)}</td>
+            <td class="py-3 px-3 font-extrabold text-gray-900">RM ${Number(r.feePaid).toFixed(2)}</td>
+            <td class="py-3 px-3 text-gray-700">${escapeHtml(r.paymentMethod)}</td>
+            <td class="py-3 px-3 text-gray-600">${escapeHtml(r.date)}</td>
+            <td class="py-3 px-3">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-700'
+              }">${escapeHtml(r.paymentStatus)}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderPaymentSummaryReport() {
+      const paidRegs = db.registrations.filter(r => r.paymentStatus === 'Paid');
+      const waivedRegs = db.registrations.filter(r => r.paymentStatus !== 'Paid');
+      const totalRev = paidRegs.reduce((sum, r) => sum + Number(r.feePaid), 0);
+
+      document.getElementById('payReportTotalRevenue').textContent = `RM ${totalRev.toFixed(2)}`;
+      document.getElementById('payReportPaidCount').textContent = String(paidRegs.length);
+      document.getElementById('payReportWaivedCount').textContent = String(waivedRegs.length);
+    }
+
+    // -----------------------------------------------------------------------
+    // STAFF MODULE 6: MANAGE PATIENT & STAFF RECORDS
+    // -----------------------------------------------------------------------
+    function handleSaveMemberRecord(event) {
+      event.preventDefault();
+      const editId = document.getElementById('editRecordId').value;
+      const name = document.getElementById('recNameInput').value.trim();
+      const role = document.getElementById('recRoleInput').value;
+      const ic = document.getElementById('recIcInput').value.trim();
+      const phone = document.getElementById('recPhoneInput').value.trim();
+      const email = document.getElementById('recEmailInput').value.trim().toLowerCase();
+      const medicalNotes = document.getElementById('recMedicalInput').value.trim();
+
+      if (editId) {
+        const user = db.users.find(u => u.id === editId);
+        if (user) {
+          user.name = name;
+          user.role = role;
+          user.ic = ic;
+          user.phone = phone;
+          user.email = email;
+          user.medicalNotes = medicalNotes;
+        }
+        showToast(`Record ${editId} updated!`);
+      } else {
+        const prefix = role === 'staff' ? 'STF-' : 'MRM-P';
+        const count = db.users.filter(u => u.role === role).length + (role === 'staff' ? 101 : 1);
+        const newId = `${prefix}${String(count).padStart(3, '0')}`;
+
+        db.users.push({
+          id: newId,
+          name,
+          email,
+          password: role === 'staff' ? 'Staff123' : 'Patient123',
+          role,
+          ic,
+          phone,
+          medicalNotes
+        });
+        showToast(`New ${role} record created (${newId})!`);
+      }
+
+      saveDb();
+      resetRecordForm();
+      renderRecordsTable();
+    }
+
+    function editMemberRecord(id) {
+      const u = db.users.find(x => x.id === id);
+      if (!u) return;
+      document.getElementById('editRecordId').value = u.id;
+      document.getElementById('recordFormTitle').textContent = `EDITING RECORD: ${u.id}`;
+      document.getElementById('recNameInput').value = u.name;
+      document.getElementById('recRoleInput').value = u.role;
+      document.getElementById('recIcInput').value = u.ic;
+      document.getElementById('recPhoneInput').value = u.phone;
+      document.getElementById('recEmailInput').value = u.email;
+      document.getElementById('recMedicalInput').value = u.medicalNotes || '';
+    }
+
+    function resetRecordForm() {
+      document.getElementById('editRecordId').value = '';
+      document.getElementById('recordFormTitle').textContent = 'ADD OR UPDATE PATIENT / STAFF RECORD';
+      document.getElementById('recNameInput').value = '';
+      document.getElementById('recIcInput').value = '';
+      document.getElementById('recPhoneInput').value = '';
+      document.getElementById('recEmailInput').value = '';
+      document.getElementById('recMedicalInput').value = '';
+    }
+
+    function renderRecordsTable() {
+      const q = (document.getElementById('recordSearchInput')?.value || '').trim().toLowerCase();
+      const tbody = document.getElementById('recordsTableBody');
+      if (!tbody) return;
+
+      const filtered = db.users.filter(u =>
+        !q ||
+        u.id.toLowerCase().includes(q) ||
+        u.name.toLowerCase().includes(q) ||
+        u.ic.toLowerCase().includes(q) ||
+        u.role.toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = filtered.map(u => `
+        <tr>
+          <td class="py-3 font-extrabold text-[#186342]">${escapeHtml(u.id)}</td>
+          <td class="py-3">
+            <p class="font-bold text-gray-900">${escapeHtml(u.name)}</p>
+            <p class="text-[11px] text-gray-500">${escapeHtml(u.email)}</p>
+          </td>
+          <td class="py-3">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${
+              u.role === 'staff' ? 'bg-[#186342] text-[#c8e450]' : 'bg-[#eef4f0] text-[#186342]'
+            }">${escapeHtml(u.role)}</span>
+          </td>
+          <td class="py-3 text-gray-700">
+            <p>IC: ${escapeHtml(u.ic)}</p>
+            <p class="text-[11px] text-gray-500">${escapeHtml(u.phone)}</p>
+          </td>
+          <td class="py-3 text-gray-600 max-w-xs truncate">${escapeHtml(u.medicalNotes || '-')}</td>
+          <td class="py-3 text-right">
+            <button type="button" onclick="editMemberRecord('${escapeHtml(u.id)}')" class="px-3 py-1 rounded-lg border border-[#186342] text-[#186342] hover:bg-[#186342] hover:text-white text-xs font-bold cursor-pointer">
+              Edit
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // INITIALIZE APPLICATION ON LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDb();
+      renderLandingPrograms();
+      updateLandingAuthState();
+      const todayStr = new Date().toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+      document.querySelectorAll('.live-footer-date').forEach(el => {
+        el.textContent = todayStr;
+      });
+    });
+  </script>
+</body>
+</html>
